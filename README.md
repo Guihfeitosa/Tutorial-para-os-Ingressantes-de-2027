@@ -64,7 +64,8 @@ gerado e tem ~360 KB por causa das fontes em base64.
 
 ## ✨ O que tem na página
 
-- **Hero** com sumário em ficha indexada e título com círculo desenhado à mão;
+- **Hero** com sumário em ficha indexada, título com círculo desenhado à mão e
+  **polaroid da fachada da escola** (foto embutida em base64 — funciona offline);
 - **A carta** (papel de carta com selo e carimbo "Correio PTIC");
 - **Como é a matéria** — post-its por bimestre (Word/Genially, Excel, pensamento
   computacional, banco de dados/IA/currículos);
@@ -90,6 +91,13 @@ Há suporte básico a acessibilidade (`aria-*`, `aria-live`, contraste) e respei
 - `index.html` regenerado a partir de `src.html + fonts.css` é idêntico byte a byte ao
   versionado;
 - Página servida e acessível (HTTP 200) via servidor local.
+
+## 📸 Créditos
+
+- Foto da fachada da ETEC/FATEC Sebrae (prédio "Escola de Negócios", Alameda Nothmann,
+  598 — Campos Elíseos, São Paulo): imagem institucional do **Centro Paula Souza**
+  ([cps.sp.gov.br](https://www.cps.sp.gov.br/fatecs/fatec-sebrae/)), embutida em
+  `carta-ptic/index.html` e `carta-ptic/src.html`.
 
 ---
 
