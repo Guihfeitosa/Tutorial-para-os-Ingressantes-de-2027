@@ -15,10 +15,23 @@ interativo 🧢).
 
 | Arquivo | O que é |
 |---|---|
+| `index.html` | **Redirecionador na raiz** — leva automaticamente para `carta-ptic/`. Existe para que hospedagens estáticas (Vercel, GitHub Pages, Netlify) tenham o que servir na URL raiz `/` e não mostrem erro 404. |
 | `carta-ptic/index.html` | **Página final, pronta para abrir.** Arquivo único e autocontido: HTML + CSS + JS + as 4 fontes embutidas em base64 (não precisa de internet). É só dar dois cliques nele. |
 | `carta-ptic/src.html` | **Fonte legível/editável.** Idêntica ao `index.html`, mas sem as fontes embutidas — no lugar delas há o marcador `/*FONTS*/`. Melhor arquivo para editar o conteúdo. |
 | `carta-ptic/fonts.css` | As 4 fontes (`Caveat`, `Nunito` normal/itálico, `Shantell Sans`) em `@font-face` com woff2 em base64. |
 | `uploads/` | Capturas de tela de referência da página renderizada (hero, selos, comparação das IAs, ferramentas). Não são usadas pelo código — são só registro visual. |
+
+## 🚀 Deploy (Vercel, GitHub Pages, Netlify…)
+
+O site em si fica em `carta-ptic/`. O `index.html` na raiz cuida do redirecionamento
+automático, então **nenhuma configuração é necessária**: basta apontar a hospedagem para
+a raiz do repositório e acessar `/`.
+
+Na Vercel, use o preset **"Other"** (site estático) e deixe o **Root Directory** como a
+raiz do repositório — se ele estiver apontado para outra pasta, dá o clássico
+*404 PAGE NOT FOUND*. Alternativamente, você pode definir o Root Directory como
+`carta-ptic` e o site será servido diretamente em `/` (neste caso o redirecionador não
+entra no deploy).
 
 ## ▶️ Como visualizar
 
