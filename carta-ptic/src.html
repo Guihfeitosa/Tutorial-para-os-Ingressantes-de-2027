@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia de sobrevivência em PTIC · ETEC Sebrae</title>
+<style>
+/*FONTS*/
+:root{
+  --paper:#fbf8f1;
+  --grid:rgba(70,110,180,.09);
+  --ink:#1e2a4a;
+  --ink-soft:#4a5372;
+  --pen:#2a4bb0;
+  --red:#d23a3a;
+  --hl:#ffe45c;
+  --green:#2f8f5b;
+  --y:#fff2a1; --p:#ffd6de; --g:#d3f0d2; --b:#d4e6ff; --o:#ffe1c2;
+  --hand:'Caveat','Segoe Print','Bradley Hand','Comic Sans MS',cursive;
+  --display:'Shantell Sans','Comic Sans MS','Chalkboard SE',cursive;
+  --body:'Nunito',system-ui,sans-serif;
+  --wobble:255px 15px 225px 15px / 15px 225px 15px 255px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);font-family:var(--body);font-size:17.5px;line-height:1.75;
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px;
+  overflow-x:hidden;
+}
+::selection{background:var(--hl)}
+a{color:var(--pen)}
+p{margin:0 0 1.1em;text-align:justify;text-justify:inter-word;hyphens:manual;-webkit-hyphens:manual;overflow-wrap:break-word}
+.hero .sub,.sheet .hello,.end,.sign p,.big-note p{text-align:left;hyphens:manual;-webkit-hyphens:manual}
+p.center{text-align:justify;text-align-last:center}
+.check .txt{text-align:justify}
+.wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+.narrow{max-width:none}
+
+/* marca-texto que "pinta" quando aparece */
+mark{
+  color:inherit;background-color:transparent;padding:0 .18em;border-radius:.35em .9em .4em .8em;
+  background-image:linear-gradient(100deg,transparent 0,rgba(255,228,92,.85) 3%,var(--hl) 50%,rgba(255,228,92,.7) 97%,transparent 100%);
+  background-repeat:no-repeat;background-size:0% 100%;
+  transition:background-size 1.1s cubic-bezier(.6,.1,.2,1) .25s;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+}
+mark.pink{background-image:linear-gradient(100deg,transparent 0,#ffc2cf 3%,#ffb3c4 50%,#ffc2cf 97%,transparent 100%)}
+mark.green{background-image:linear-gradient(100deg,transparent 0,#c3eec4 3%,#b4e8b6 50%,#c3eec4 97%,transparent 100%)}
+.show mark,mark.on{background-size:100% 100%}
+
+/* títulos de seção */
+.part{font-family:var(--hand);font-size:26px;color:var(--red);display:inline-block;transform:rotate(-3deg);margin-bottom:-4px}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(30px,4.6vw,44px);line-height:1.1;margin:0 0 26px;position:relative;display:inline-block}
+h2 .squig{position:absolute;left:-4px;right:-4px;bottom:-14px;height:14px;width:calc(100% + 8px)}
+h2 .squig path{stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset 1.2s ease .2s}
+.show h2 .squig path{stroke-dashoffset:0}
+h3{font-family:var(--display);font-weight:700;font-size:22px;line-height:1.25;margin:0 0 12px}
+section{padding:70px 0}
+
+/* ============ HERO ============ */
+.hero{padding:56px 0 40px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.35fr .9fr;gap:40px;align-items:center}
+.washi{
+  display:inline-block;font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.02em;
+  padding:6px 18px;transform:rotate(-2deg);color:var(--ink);
+  background:repeating-linear-gradient(45deg,rgba(210,58,58,.28) 0 7px,rgba(210,58,58,.16) 7px 14px);
+  clip-path:polygon(2% 0,98% 4%,100% 50%,97% 100%,1% 96%,0 50%);
+}
+.hero h1{
+  font-family:var(--display);font-weight:800;font-size:clamp(40px,7vw,76px);line-height:1.04;
+  margin:22px 0 22px;letter-spacing:-.01em;
+}
+.hero h1 .circ{position:relative;display:inline-block;color:var(--red);white-space:nowrap;padding:.04em .3em 0;margin:0 -.08em}
+.hero h1 .circ svg{position:absolute;left:0;top:-18%;width:100%;height:140%;overflow:visible;pointer-events:none}
+.hero h1 .circ path{stroke-dasharray:700;stroke-dashoffset:700;animation:draw 1.3s ease 1s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero .sub{font-family:var(--hand);font-size:30px;line-height:1.25;color:var(--ink-soft);max-width:480px;margin:0}
+.fromto{
+  margin-top:30px;display:inline-block;background:var(--p);padding:14px 22px 12px;transform:rotate(1.5deg);
+  font-family:var(--hand);font-size:25px;line-height:1.35;
+  box-shadow:0 1px 1px rgba(0,0,0,.06),0 14px 16px -12px rgba(30,42,74,.35);
+}
+.fromto b{font-family:var(--display);font-size:15px;font-weight:700;color:var(--red);margin-right:6px}
+
+.index-card{
+  background:#fff;position:relative;transform:rotate(2.2deg);padding:26px 26px 18px;
+  background-image:linear-gradient(transparent 52px,#f2a0a0 52px,#f2a0a0 54px,transparent 54px),repeating-linear-gradient(transparent 0 33px,#d6e2f3 33px 34px);
+  background-position:0 0,0 54px;background-repeat:no-repeat,repeat;
+  box-shadow:0 2px 2px rgba(0,0,0,.05),0 22px 30px -18px rgba(30,42,74,.45);
+}
+.index-card::before{
+  content:"";position:absolute;top:-14px;left:50%;width:110px;height:28px;transform:translateX(-50%) rotate(-4deg);
+  background:repeating-linear-gradient(-45deg,rgba(42,75,176,.25) 0 6px,rgba(42,75,176,.14) 6px 12px);
+}
+.index-card h4{font-family:var(--display);font-size:22px;margin:0 0 12px;line-height:30px}
+.index-card ol{list-style:none;margin:0;padding:0}
+.index-card li{line-height:34px}
+.index-card a{display:flex;gap:8px;text-decoration:none;color:var(--ink);font-family:var(--hand);font-size:25px}
+.index-card a .dots{flex:1;border-bottom:2px dotted #b9c3d8;transform:translateY(-10px)}
+.index-card a:hover{color:var(--red)}
+.index-card a:hover .t{text-decoration:underline wavy var(--red) 1.5px;text-underline-offset:5px}
+
+.plane{position:absolute;right:2%;top:-6px;width:210px;opacity:.9}
+.plane .trail{stroke-dasharray:6 8}
+.doodle-star{position:absolute;width:34px}
+.scroll-cue{display:flex;align-items:center;gap:10px;margin-top:46px;font-family:var(--hand);font-size:26px;color:var(--pen);text-decoration:none;width:max-content}
+.scroll-cue svg{width:44px;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+
+/* carregamento escalonado do topo */
+.stagger>*{opacity:0;transform:translateY(16px);animation:up .7s cubic-bezier(.2,.7,.2,1) forwards}
+.stagger>*:nth-child(1){animation-delay:.05s}.stagger>*:nth-child(2){animation-delay:.18s}
+.stagger>*:nth-child(3){animation-delay:.32s}.stagger>*:nth-child(4){animation-delay:.46s}
+.stagger>*:nth-child(5){animation-delay:.6s}
+@keyframes up{to{opacity:1;transform:none}}
+.index-card.in{opacity:0;animation:drop .8s cubic-bezier(.2,.8,.3,1.2) .5s forwards}
+@keyframes drop{from{opacity:0;transform:translateY(-30px) rotate(8deg)}to{opacity:1;transform:rotate(2.2deg)}}
+
+/* ============ CARTA (folha pautada) ============ */
+.sheet{
+  position:relative;background-color:#fff;max-width:820px;margin:0 auto;
+  padding:64px clamp(22px,5vw,60px) 32px clamp(64px,9vw,104px);
+  line-height:32px;
+  background-image:
+    linear-gradient(90deg,transparent calc(clamp(64px,9vw,104px) - 22px),#f2a0a0 calc(clamp(64px,9vw,104px) - 22px),#f2a0a0 calc(clamp(64px,9vw,104px) - 20px),transparent 0),
+    repeating-linear-gradient(transparent 0 31px,#d6e2f3 31px 32px);
+  background-position:0 0,0 64px;
+  box-shadow:0 2px 3px rgba(0,0,0,.05),0 30px 40px -28px rgba(30,42,74,.45);
+  transform:rotate(-.6deg);
+}
+.sheet::before{ /* furos do caderno */
+  content:"";position:absolute;left:14px;top:40px;bottom:40px;width:20px;
+  background:radial-gradient(circle at 10px 10px,var(--paper) 7px,#e6e1d6 7.5px,#e6e1d6 8.5px,transparent 9px) 0 0/20px 120px repeat-y;
+}
+.sheet::after{ /* faixa de correio aéreo */
+  content:"";position:absolute;left:0;right:0;top:0;height:10px;
+  background:repeating-linear-gradient(-45deg,var(--red) 0 14px,#fff 14px 22px,var(--pen) 22px 36px,#fff 36px 44px);
+}
+.sheet p{margin:0 0 32px}
+.sheet .hello{font-family:var(--hand);font-size:42px;line-height:64px;margin:0 0 0;color:var(--pen);font-weight:700}
+.stamp-wrap{float:right;position:relative;width:200px;height:128px;margin:-24px -10px 0 14px;shape-outside:inset(0 0 0 0)}
+.stamp{
+  position:absolute;right:0;top:0;z-index:2;width:104px;height:122px;padding:6px;transform:rotate(5deg);
+  background:radial-gradient(circle at 5px 5px,transparent 3.6px,#fff 4px) -5px -5px/10px 10px;
+  filter:drop-shadow(0 3px 4px rgba(30,42,74,.25));
+}
+.stamp .in{width:100%;height:100%;background:var(--b);border:2px solid #fff;outline:1.5px solid var(--pen);outline-offset:-6px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;color:var(--pen);font-size:12px;line-height:1.1;text-align:center}
+.stamp svg{width:56px}
+.postmark{position:absolute;right:78px;top:18px;width:112px;height:auto;transform:rotate(-10deg);opacity:.6;pointer-events:none;z-index:1}
+.sheet .float-right{float:right;width:210px;margin:0 0 10px 18px}
+
+/* ============ MATÉRIA (post-its) ============ */
+.notes{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:40px}
+.note{
+  position:relative;padding:30px 18px 18px;min-height:190px;
+  box-shadow:0 1px 1px rgba(0,0,0,.06),0 16px 18px -14px rgba(30,42,74,.45);
+  transform:rotate(var(--r,0deg));transition:transform .3s cubic-bezier(.3,.7,.3,1.4);
+}
+.note:hover{transform:rotate(0deg) translateY(-6px)}
+.note::before{
+  content:"";position:absolute;top:-12px;left:50%;width:84px;height:24px;transform:translateX(-50%) rotate(var(--tr,-3deg));
+  background:rgba(255,255,255,.55);box-shadow:0 1px 2px rgba(0,0,0,.06);
+}
+.note .bim{font-family:var(--hand);font-size:26px;line-height:1;color:var(--ink-soft)}
+.note svg.ic{width:58px;height:58px;display:block;margin:10px 0 8px}
+.note strong{font-family:var(--display);font-weight:700;font-size:18px;line-height:1.25;display:block}
+.y{background:var(--y)}.pk{background:var(--p)}.gr{background:var(--g)}.bl{background:var(--b)}.or{background:var(--o)}
+.side-remark{font-family:var(--hand);font-size:27px;color:var(--red);line-height:1.2;display:flex;align-items:flex-start;gap:10px;margin:34px 0 0 auto;max-width:430px;transform:rotate(-1.5deg)}
+.side-remark{flex-direction:row-reverse;margin-right:0}
+.side-remark svg{width:70px;flex:none;margin-top:-30px;transform:scaleX(-1)}
+
+/* ============ IA ============ */
+.row{display:grid;grid-template-columns:260px 1fr;gap:44px;align-items:start;margin:54px 0}
+.row.rev{grid-template-columns:1fr 260px}
+.row.rev .art{order:2}
+.art{position:sticky;top:30px}
+.frame{
+  background:#fff;border:2.5px solid var(--ink);border-radius:var(--wobble);padding:18px;text-align:center;
+  box-shadow:6px 7px 0 var(--b);
+}
+.rev .frame{box-shadow:-6px 7px 0 var(--p)}
+.frame .cap{font-family:var(--hand);font-size:24px;line-height:1.15;margin-top:6px;display:block}
+.tag-h{font-family:var(--hand);font-size:28px;line-height:1;display:inline-block;padding:4px 14px 2px;margin-bottom:8px;transform:rotate(-2deg);border-radius:var(--wobble);border:2px solid currentColor}
+.tag-h.blue{color:var(--pen)}.tag-h.red{color:var(--red)}
+.scanline{animation:scan 2.4s ease-in-out infinite}
+@keyframes scan{0%,100%{transform:translateY(0)}50%{transform:translateY(74px)}}
+.ok-blink{animation:okb 2.4s steps(1) infinite}
+@keyframes okb{0%,45%{opacity:0}50%,100%{opacity:1}}
+.pencil-star{stroke-dasharray:330;stroke-dashoffset:330;animation:star 3.2s ease-in-out infinite}
+@keyframes star{0%{stroke-dashoffset:330}55%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+
+.versus{
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;margin:10px 0 28px;
+  background:var(--y);padding:26px 24px;transform:rotate(-.8deg);
+  box-shadow:0 1px 1px rgba(0,0,0,.06),0 18px 22px -18px rgba(30,42,74,.5);
+  clip-path:polygon(0 2%,6% 0,14% 2%,24% 0,35% 1.5%,47% 0,58% 2%,70% 0,82% 1.5%,92% 0,100% 2%,100% 98%,93% 100%,82% 98%,70% 100%,58% 98.5%,46% 100%,34% 98%,22% 100%,11% 98.5%,0 100%);
+}
+.versus .side{text-align:center}
+.versus svg{width:120px;height:90px}
+.versus .who{font-family:var(--hand);font-size:30px;line-height:1.05;display:block}
+.versus .what{font-family:var(--display);font-size:14px;font-weight:700;color:var(--ink-soft)}
+.versus .vs{font-family:var(--display);font-weight:800;font-size:22px;color:#fff;background:var(--red);width:58px;height:58px;display:grid;place-items:center;border-radius:46% 54% 50% 50%/55% 45% 55% 45%;transform:rotate(-8deg)}
+
+.demos{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin:30px 0 10px}
+.demo{background:#fff;border:2.5px solid var(--ink);border-radius:var(--wobble);padding:22px 22px 18px}
+.demo h4{font-family:var(--hand);font-size:28px;line-height:1.1;margin:0 0 4px;color:var(--pen)}
+.demo .hint{font-size:14px;color:var(--ink-soft);margin:0 0 14px;line-height:1.5}
+.prompt-line{font-family:var(--display);font-size:16px;margin-bottom:12px}
+.prompt-line .caret{display:inline-block;width:2px;height:1.1em;background:var(--ink);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.bar{display:grid;grid-template-columns:70px 1fr 52px;align-items:center;gap:10px;font-size:15px;margin:7px 0}
+.bar .track{height:16px;background:#eef1f7;border-radius:10px 4px 9px 5px;overflow:hidden}
+.bar .fill{display:block;height:100%;width:0;background:var(--pen);border-radius:inherit;transition:width 1.2s cubic-bezier(.3,.8,.3,1)}
+.bar.top .fill{background:var(--green)}
+.bar .w{font-family:var(--display);font-weight:700}
+.bar .pct{text-align:right;font-weight:700;color:var(--ink-soft)}
+.canvas-box{display:flex;gap:16px;align-items:center}
+#noise{width:150px;height:150px;image-rendering:pixelated;border:2.5px solid var(--ink);border-radius:8px;background:#ddd;flex:none}
+.step{font-family:var(--display);font-size:15px;font-weight:700;margin-bottom:10px}
+.btn{
+  font-family:var(--display);font-weight:700;font-size:15px;cursor:pointer;color:var(--ink);
+  background:#fff;border:2.5px solid var(--ink);border-radius:var(--wobble);padding:7px 16px;
+  box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s;
+}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.btn.active{background:var(--hl)}
+
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin:26px 0 8px}
+.tools h4{font-family:var(--hand);font-size:30px;line-height:1;margin:0 0 10px;color:var(--red)}
+.tools ul{list-style:none;padding:0;margin:0}
+.tools li{font-family:var(--display);font-weight:500;font-size:17px;padding:5px 0 5px 28px;position:relative;border-bottom:1.5px dashed #cfd6e4}
+.tools li::before{content:"";position:absolute;left:2px;top:12px;width:15px;height:15px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.5l2.4 5.3 5.8.6-4.3 3.9 1.2 5.7L10 14.1 4.9 17l1.2-5.7L1.8 7.4l5.8-.6z' fill='%23ffe45c' stroke='%231e2a4a' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain}
+
+.tchart{display:grid;grid-template-columns:1fr 1fr;margin:36px 0;position:relative}
+.tchart>div{padding:0 30px 0 0}
+.tchart>div+div{padding:0 0 0 30px}
+.tchart svg.lines{position:absolute;inset:-6px 0 0 0;width:100%;height:calc(100% + 6px);pointer-events:none;overflow:visible}
+.tchart h3{font-family:var(--hand);font-size:36px;font-weight:700;margin:0 0 22px;line-height:1}
+.tchart .pro h3{color:var(--green)}.tchart .con h3{color:var(--red)}
+
+.checklist{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+.check{display:flex;gap:16px;align-items:flex-start;cursor:pointer;padding:12px 16px;border-radius:var(--wobble);transition:background .25s}
+.check:hover{background:rgba(255,255,255,.7)}
+.check input{position:absolute;opacity:0;pointer-events:none}
+.check .box{flex:none;width:34px;height:34px;border:2.5px solid var(--ink);border-radius:6px 9px 5px 8px;background:#fff;position:relative;margin-top:2px}
+.check .box svg{position:absolute;left:-4px;top:-10px;width:44px;height:44px;overflow:visible}
+.check .box path{stroke-dasharray:60;stroke-dashoffset:60;transition:stroke-dashoffset .35s ease}
+.check input:checked+.box path{stroke-dashoffset:0}
+.check input:focus-visible+.box{outline:3px solid var(--pen);outline-offset:3px}
+.check .txt{transition:color .3s}
+.check input:checked~.txt{color:var(--ink-soft)}
+.check-count{font-family:var(--hand);font-size:28px;color:var(--pen);margin-top:16px;min-height:40px}
+
+/* ============ CONSELHOS (mural) ============ */
+.cork{
+  position:relative;padding:54px clamp(18px,4vw,46px) 46px;border-radius:10px;
+  background-color:#c99a64;
+  background-image:
+    radial-gradient(rgba(90,55,20,.28) 1.2px,transparent 1.6px),
+    radial-gradient(rgba(255,240,210,.22) 1px,transparent 1.5px);
+  background-size:9px 9px,13px 13px;background-position:0 0,4px 6px;
+  border:14px solid #8a5a32;
+  box-shadow:inset 0 0 30px rgba(60,30,5,.35),0 24px 40px -24px rgba(30,42,74,.6);
+  margin-top:34px;
+}
+.board{display:grid;grid-template-columns:1.25fr 1fr;gap:34px 30px}
+.pin-note{position:relative;padding:34px 24px 22px;box-shadow:0 2px 2px rgba(0,0,0,.08),0 20px 22px -14px rgba(40,20,0,.55);transform:rotate(var(--r,0deg))}
+.pin-note::before{
+  content:"";position:absolute;top:10px;left:50%;width:20px;height:20px;margin-left:-10px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#ff8080,var(--pc,#d23a3a) 55%,#7d1515);
+  box-shadow:2px 4px 4px rgba(0,0,0,.35);
+}
+.pin-note h3{display:flex;gap:10px;align-items:center}
+.pin-note h3 svg{width:40px;height:40px;flex:none}
+.pin-note p:last-child{margin-bottom:0}
+.pin-note.big{grid-row:span 2}
+
+.bone{display:grid;grid-template-columns:210px 1fr;gap:16px;align-items:center;margin-top:18px;padding-top:18px;border-top:2px dashed rgba(30,42,74,.25)}
+.bone svg{width:100%;height:auto}
+.bone .btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.bone .btn{font-size:14px;padding:5px 12px}
+.status{font-family:var(--hand);font-size:34px;line-height:1.05;min-height:40px;font-weight:700}
+.status.ok{color:var(--green)}.status.warn{color:var(--red)}.status.party{color:var(--pen);animation:wiggle .35s ease-in-out infinite alternate}
+@keyframes wiggle{from{transform:rotate(-3deg)}to{transform:rotate(3deg) scale(1.05)}}
+.st{transition:opacity .25s}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-10px;width:8px;height:12px;animation:fall 1.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(420px) rotate(540deg);opacity:0}}
+
+/* ============ FINAL ============ */
+.big-note{
+  position:relative;max-width:620px;margin:40px auto 50px;background:var(--y);padding:56px 46px 46px;
+  transform:rotate(-2deg);
+  box-shadow:0 2px 2px rgba(0,0,0,.06),0 34px 40px -26px rgba(30,42,74,.55);
+}
+.big-note::before,.big-note::after{content:"";position:absolute;top:-14px;width:110px;height:30px;background:repeating-linear-gradient(45deg,rgba(210,58,58,.3) 0 7px,rgba(210,58,58,.17) 7px 14px)}
+.big-note::before{left:-24px;transform:rotate(-28deg)}
+.big-note::after{right:-24px;transform:rotate(26deg)}
+.big-note q{display:block;font-family:var(--hand);font-weight:700;font-size:clamp(34px,5vw,46px);line-height:1.15;quotes:"“" "”"}
+.big-note .heart{position:absolute;right:26px;bottom:14px;width:46px;transform:rotate(12deg)}
+.sign{max-width:620px;margin:0 auto;font-size:19px}
+.sign .name{font-family:var(--hand);font-size:70px;line-height:1;color:var(--pen);font-weight:700;display:inline-block;position:relative;margin-top:4px}
+.sign .name svg{position:absolute;left:-6px;bottom:-14px;width:240px;height:30px;overflow:visible}
+.sign .name path{stroke-dasharray:320;stroke-dashoffset:320;transition:stroke-dashoffset 1.2s ease .3s}
+.show .sign .name path,.sign.show .name path{stroke-dashoffset:0}
+
+.fine{
+  position:relative;max-width:760px;margin:90px auto 30px;background:#fff;padding:30px 34px 26px;
+  font-size:14.5px;line-height:1.7;color:var(--ink-soft);transform:rotate(.6deg);
+  box-shadow:0 2px 3px rgba(0,0,0,.05),0 20px 26px -20px rgba(30,42,74,.45);
+}
+.fine h4{font-family:var(--display);font-size:16px;color:var(--ink);margin:0 0 8px}
+.fine .clip{position:absolute;top:-30px;left:34px;width:30px;height:74px}
+.fine p{margin:0}
+.end{text-align:center!important;font-family:var(--hand);font-size:28px;color:var(--ink-soft);padding:10px 0 60px}
+
+/* reveal ao rolar */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.show{opacity:1;transform:none}
+.pop{opacity:0;transform:translateY(30px) rotate(calc(var(--r,0deg) + 6deg)) scale(.92);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.9,.3,1.3)}
+.pop.show{opacity:1;transform:rotate(var(--r,0deg))}
+.pop.show:hover{transform:rotate(0deg) translateY(-6px)}
+
+/* responsivo */
+@media(max-width:860px){
+  .hero-grid{grid-template-columns:1fr}
+  .index-card{max-width:380px}
+  .plane{display:none}
+  .notes{grid-template-columns:1fr 1fr}
+  .row,.row.rev{grid-template-columns:1fr;gap:22px}
+  .row.rev .art{order:0}
+  .art{position:static;max-width:280px}
+  .demos,.tools,.board{grid-template-columns:1fr}
+  .pin-note.big{grid-row:auto}
+  .tchart{grid-template-columns:1fr}
+  .tchart>div,.tchart>div+div{padding:0}
+  .tchart>div+div{margin-top:30px}
+  .tchart svg.lines{display:none}
+  .postmark{display:none}
+  .stamp-wrap{width:120px}
+}
+@media(max-width:560px){
+  p,.check .txt{hyphens:auto;-webkit-hyphens:auto}
+  .hero .sub,.sheet .hello,.end,.sign p,.big-note p{hyphens:manual;-webkit-hyphens:manual}
+  body{font-size:16.5px}
+  .notes{grid-template-columns:1fr}
+  .versus{grid-template-columns:1fr}
+  .versus .vs{margin:auto}
+  .stamp-wrap{width:96px;height:96px;margin:-30px -8px 0 10px}
+  .stamp{width:78px;height:92px}
+  .stamp svg{width:38px}
+  .sheet .hello{font-size:32px;line-height:32px;margin-bottom:32px}
+  .bone{grid-template-columns:1fr}
+  .bone svg{max-width:150px}
+  .canvas-box{flex-direction:column;align-items:flex-start}
+  .big-note{padding:48px 26px 40px}
+  .cork{border-width:9px;padding:44px 14px 30px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal,.pop,.stagger>*,.index-card.in{opacity:1!important;transform:none!important}
+  mark{background-size:100% 100%}
+  path{stroke-dashoffset:0!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= TOPO ================= -->
+<header class="hero">
+  <div class="wrap">
+    <svg class="plane" viewBox="0 0 220 120" fill="none" aria-hidden="true">
+      <path class="trail" d="M4 104 C40 110 60 60 96 74 C126 86 120 40 160 38" stroke="#2a4bb0" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M160 40 L214 14 L190 66 L178 50 Z" fill="#fff" stroke="#1e2a4a" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M178 50 L214 14 L172 58 Z" fill="#d4e6ff" stroke="#1e2a4a" stroke-width="2.5" stroke-linejoin="round"/>
+    </svg>
+    <div class="hero-grid">
+      <div class="stagger">
+        <span class="washi">ETEC Sebrae · Desenvolvimento de Sistemas</span>
+        <h1>Guia de <mark class="on">sobrevivência</mark> em PTIC para o seu <span class="circ">1º ano!<svg viewBox="0 0 200 80" preserveAspectRatio="none" fill="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M150 8 C110 -2 26 2 8 34 C-6 62 70 80 132 74 C192 68 206 36 182 16 C164 4 126 2 100 6" stroke="#d23a3a" stroke-width="3.5" stroke-linecap="round"/></svg></span></h1>
+        <p class="sub">uma carta de quem já passou por aqui pra quem está chegando agora</p>
+        <div><div class="fromto"><b>de:</b>Guilherme, quase no 2º ano<br><b>para:</b>você, calouro(a)</div></div>
+        <a class="scroll-cue" href="#carta">
+          <svg viewBox="0 0 44 50" fill="none" aria-hidden="true"><path d="M20 3 C14 16 28 24 20 44 M8 32 C13 38 17 42 20 45 C24 40 29 36 35 32" stroke="#2a4bb0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          abre a carta
+        </a>
+      </div>
+
+      <nav class="index-card in" aria-label="Sumário">
+        <h4>Sumário</h4>
+        <ol>
+          <li><a href="#carta"><span class="t">A carta</span><span class="dots"></span>p.1</a></li>
+          <li><a href="#materia"><span class="t">Como é a matéria</span><span class="dots"></span>p.2</a></li>
+          <li><a href="#ia"><span class="t">Tutorial de IA</span><span class="dots"></span>p.3</a></li>
+          <li><a href="#conselhos"><span class="t">Conselhos</span><span class="dots"></span>p.4</a></li>
+          <li><a href="#final"><span class="t">Pra fechar</span><span class="dots"></span>p.5</a></li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= CARTA ================= -->
+<section id="carta">
+  <div class="wrap">
+    <article class="sheet reveal">
+      <div class="stamp-wrap" aria-hidden="true">
+        <div class="stamp" aria-hidden="true"><div class="in">
+        <svg viewBox="0 0 60 50" fill="none"><rect x="8" y="6" width="44" height="28" rx="3" stroke="#2a4bb0" stroke-width="3"/><path d="M2 42 H58 L52 34 H8 Z" stroke="#2a4bb0" stroke-width="3" stroke-linejoin="round"/><path d="M22 14 L17 20 L22 26 M38 14 L43 20 L38 26 M32 12 L28 28" stroke="#d23a3a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        CORREIO<br>PTIC
+      </div></div>
+      <svg class="postmark" viewBox="0 0 112 92" fill="none">
+          <circle cx="42" cy="46" r="38" stroke="#1e2a4a" stroke-width="2.5"/>
+          <circle cx="42" cy="46" r="31" stroke="#1e2a4a" stroke-width="1.4"/>
+          <text x="42" y="38" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="10" fill="#1e2a4a">ETEC</text>
+          <text x="42" y="51" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="10" fill="#1e2a4a">SEBRAE</text>
+          <path d="M20 56 H64" stroke="#1e2a4a" stroke-width="1.2"/>
+          <text x="42" y="68" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="9" fill="#1e2a4a">1º ANO</text>
+          <path d="M82 30 C88 26 94 34 100 30 C106 26 110 32 112 30 M84 46 C90 42 96 50 102 46 C108 42 110 48 112 46 M82 62 C88 58 94 66 100 62 C106 58 110 64 112 62" stroke="#1e2a4a" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <p class="hello">Olá, futuro(a) calouro(a)! Bom dia!</p>
+      <p>Meu nome é Guilherme e, assim como você agora, eu também já fui um aluno recém-chegado no primeiro ano da ETEC Sebrae. Como já estou de saída para o segundo ano, resolvi deixar esta carta como um <mark>manual de instruções</mark> para você aprender tudo o que precisa e se dar muito bem na disciplina de PTIC!</p>
+      <p>Você provavelmente está achando tudo novo e talvez até estranho, mas é fundamental que você tente <mark>absorver o máximo de aprendizados possível</mark> quando entrar aqui. Às vezes você vai reclamar por ter bastantes trabalhos, mas a verdade é que aqui nessa escola há uma variedade enorme de professores capacitados e prontos para ensinar, uma infraestrutura sem igual (sabe essas catracas de reconhecimento facial? Quando eu entrei não tinha isso, eles continuam aprimorando a escola) e uma coisa de que você não vai se arrepender é <mark class="pink">fazer o máximo de amigos possível</mark>, tanto pela questão pedagógica (ter amigos para trabalhos) quanto pela questão de só ter amigos mesmo, apenas por ser divertido e pode ser uma das motivações de vir para a escola todos os dias.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ================= MATÉRIA ================= -->
+<section id="materia">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="part">parte 2 —</span><br>
+      <h2>Como a matéria funciona<svg class="squig" viewBox="0 0 400 14" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M2 8 Q22 1 42 8 T82 8 T122 8 T162 8 T202 8 T242 8 T282 8 T322 8 T362 8 T398 8" stroke="#d23a3a" stroke-width="3" stroke-linecap="round"/></svg></h2>
+      <p class="narrow">Para você entender como a matéria funciona, basicamente nós aprendemos <mark>na prática</mark> aquelas ferramentas e habilidades que as empresas consideram essenciais no mercado de trabalho. No primeiro bimestre aprendemos sobre Word e Genially, no segundo bimestre aprendemos sobre Excel, no terceiro bimestre aprendemos sobre pensamento computacional e no quarto bimestre trabalhamos com banco de dados, inteligência artificial e produção de currículos. Um dos temas mais úteis e interessantes foi justamente quando elaboramos o nosso próprio currículo, o que com certeza já vai nos poupar um bom trabalho no futuro quando formos buscar vagas.</p>
+    </div>
+
+    <div class="notes" aria-label="Conteúdos por bimestre">
+      <div class="note y pop" style="--r:-2.5deg;--tr:4deg">
+        <span class="bim">1º bimestre</span>
+        <svg class="ic" viewBox="0 0 60 60" fill="none" stroke="#1e2a4a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6 H36 L48 18 V54 H14 Z"/><path d="M36 6 V18 H48"/><path d="M21 28 H41 M21 36 H41 M21 44 H33"/><circle cx="47" cy="46" r="8" fill="#ffd6de"/><path d="M44 46 L50 46 M47 43 L47 49"/></svg>
+        <strong>Word e Genially</strong>
+      </div>
+      <div class="note gr pop" style="--r:1.8deg;--tr:-5deg">
+        <span class="bim">2º bimestre</span>
+        <svg class="ic" viewBox="0 0 60 60" fill="none" stroke="#1e2a4a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="8" width="48" height="44" rx="4"/><path d="M6 20 H54 M22 8 V52"/><path d="M30 46 V36 M38 46 V28 M46 46 V32" stroke="#2f8f5b" stroke-width="4"/></svg>
+        <strong>Excel</strong>
+      </div>
+      <div class="note bl pop" style="--r:-1.2deg;--tr:2deg">
+        <span class="bim">3º bimestre</span>
+        <svg class="ic" viewBox="0 0 60 60" fill="none" stroke="#1e2a4a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 6 C18 6 12 15 12 23 C12 31 19 35 21 41 H39 C41 35 48 31 48 23 C48 15 42 6 30 6 Z" fill="#fff2a1"/><path d="M23 47 H37 M25 53 H35"/><path d="M26 30 L30 24 L34 30" /><path d="M6 14 L2 11 M54 14 L58 11 M30 0 V2"/></svg>
+        <strong>Pensamento computacional</strong>
+      </div>
+      <div class="note pk pop" style="--r:2.4deg;--tr:-3deg">
+        <span class="bim">4º bimestre</span>
+        <svg class="ic" viewBox="0 0 60 60" fill="none" stroke="#1e2a4a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="24" cy="12" rx="16" ry="6"/><path d="M8 12 V44 C8 48 15 50 24 50 C33 50 40 48 40 44 V12"/><path d="M8 28 C8 32 15 34 24 34 C33 34 40 32 40 28"/><path d="M48 30 L50 36 L56 38 L50 40 L48 46 L46 40 L40 38 L46 36 Z" fill="#ffe45c"/></svg>
+        <strong>Banco de dados, IA e currículos</strong>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= IA ================= -->
+<section id="ia">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="part">parte 3 —</span><br>
+      <h2>Tutorial rápido de IA<svg class="squig" viewBox="0 0 400 14" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M2 8 Q22 1 42 8 T82 8 T122 8 T162 8 T202 8 T242 8 T282 8 T322 8 T362 8 T398 8" stroke="#2a4bb0" stroke-width="3" stroke-linecap="round"/></svg></h2>
+      <p class="narrow">E já que eu falei das catracas novas da escola e contei que no quarto bimestre nós estudamos Inteligência Artificial, quero aproveitar esta carta para já te adiantar um tutorial rápido sobre esse assunto, explicando como tudo funciona na prática para você já chegar preparado nas aulas.</p>
+    </div>
+
+    <!-- Tradicional -->
+    <div class="row reveal">
+      <div class="art">
+        <div class="frame">
+          <svg viewBox="0 0 160 140" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 34 V16 H38 M122 16 H140 V34 M140 104 V122 H122 M38 122 H20 V104" stroke="#1e2a4a" stroke-width="3.5"/>
+            <circle cx="80" cy="66" r="30" fill="#ffe1c2" stroke="#1e2a4a" stroke-width="3"/>
+            <path d="M52 56 C54 34 106 30 108 56 C98 46 70 44 52 56 Z" fill="#1e2a4a"/>
+            <circle cx="70" cy="68" r="3" fill="#1e2a4a"/><circle cx="90" cy="68" r="3" fill="#1e2a4a"/>
+            <path d="M72 80 Q80 86 88 80" stroke="#1e2a4a" stroke-width="2.6"/>
+            <path d="M58 100 C62 92 98 92 102 100" stroke="#1e2a4a" stroke-width="3"/>
+            <g class="scanline"><path d="M26 30 H134" stroke="#2f8f5b" stroke-width="3"/><rect x="26" y="30" width="108" height="8" fill="#2f8f5b" opacity=".15" stroke="none"/></g>
+            <g class="ok-blink"><circle cx="134" cy="112" r="14" fill="#2f8f5b"/><path d="M127 112 L132 117 L141 107" stroke="#fff" stroke-width="3.2"/></g>
+          </svg>
+          <span class="cap">catraca: libera ou não libera?</span>
+        </div>
+      </div>
+      <div>
+        <span class="tag-h blue">IA Tradicional</span>
+        <h3>Analisa, encontra padrões e decide</h3>
+        <p>Muita gente acha que Inteligência Artificial é tudo a mesma coisa, mas na verdade existe uma grande diferença entre a IA Tradicional e a IA Generativa. A IA Tradicional, que também é chamada de <mark>IA analítica</mark>, é aquela programada para fazer tarefas específicas seguindo regras lógicas. Ela analisa muitos dados, encontra padrões e toma decisões ou faz previsões, mas <mark>não cria nada novo</mark>. As principais características dela são o foco em classificar, prever e organizar informações, sendo previsível e seguindo padrões rígidos para responder coisas do tipo "sim ou não". Quer um exemplo prático de aplicação da IA Tradicional? Aquelas mesmas catracas de reconhecimento facial da ETEC Sebrae que citei ali em cima! A câmera analisa o seu rosto e compara com o banco de dados apenas para decidir se libera ou não a sua entrada. Outros exemplos comuns do nosso dia a dia são o filtro de spam do e-mail, o GPS como o Waze que calcula a melhor rota no trânsito e os sistemas da Netflix e do Spotify que recomendam filmes e músicas baseados no seu gosto.</p>
+      </div>
+    </div>
+
+    <!-- Generativa -->
+    <div class="row rev reveal">
+      <div class="art">
+        <div class="frame">
+          <svg viewBox="0 0 160 140" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="18" y="14" width="124" height="112" rx="6" fill="#fff" stroke="#1e2a4a" stroke-width="3"/>
+            <path class="pencil-star" d="M80 30 L90 56 L118 58 L96 76 L104 104 L80 88 L56 104 L64 76 L42 58 L70 56 Z" stroke="#d23a3a" stroke-width="3.5" fill="none"/>
+            <g transform="translate(112 86) rotate(35)">
+              <rect x="-6" y="-38" width="12" height="40" fill="#ffe45c" stroke="#1e2a4a" stroke-width="2.6"/>
+              <path d="M-6 2 L0 14 L6 2 Z" fill="#ffe1c2" stroke="#1e2a4a" stroke-width="2.6"/>
+              <rect x="-6" y="-46" width="12" height="8" fill="#ffd6de" stroke="#1e2a4a" stroke-width="2.6"/>
+            </g>
+            <path d="M30 26 l4 4 M30 30 l4 -4 M128 118 l4 4 M128 122 l4 -4" stroke="#2a4bb0" stroke-width="2.4"/>
+          </svg>
+          <span class="cap">do zero, a partir de um prompt</span>
+        </div>
+      </div>
+      <div>
+        <span class="tag-h red">IA Generativa</span>
+        <h3>Cria coisas que ainda não existiam</h3>
+        <p>Por outro lado, existe a Inteligência Artificial Generativa, que é uma evolução mais recente e que você vai ouvir falar muito no curso. O conceito de IA Generativa é o de um ramo da tecnologia focado na <mark class="pink">criação de novos dados</mark>, usando redes neurais avançadas treinadas com bilhões de informações da internet para entender padrões e gerar conteúdos totalmente novos e originais quando o usuário faz um pedido, que chamamos de <mark class="pink">prompt</mark>. As principais características dessa abordagem são o foco na criatividade, a capacidade de produzir coisas inéditas a cada pedido e a facilidade de conversar entendendo a nossa linguagem humana natural. Como exemplos de aplicações práticas da IA Generativa, temos a criação de textos e códigos de programação, o desenho de imagens e artes do zero a partir de uma descrição, além da criação de vídeos realistas e músicas inéditas.</p>
+      </div>
+    </div>
+
+    <!-- Comparação -->
+    <div class="reveal">
+      <div class="versus">
+        <div class="side">
+          <svg viewBox="0 0 120 90" fill="none" stroke="#1e2a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="46" cy="38" r="24" fill="#fff"/><circle cx="46" cy="38" r="15" fill="#d4e6ff" stroke-width="2"/><path d="M64 56 L88 80" stroke-width="7"/><path d="M38 30 C40 26 44 25 47 26" stroke="#fff" stroke-width="3"/></svg>
+          <span class="who">detetive ou juiz</span>
+          <span class="what">IA Tradicional</span>
+        </div>
+        <div class="vs">vs</div>
+        <div class="side">
+          <svg viewBox="0 0 120 90" fill="none" stroke="#1e2a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 70 C24 50 40 40 54 46 C66 52 60 66 50 66 C44 66 46 58 52 58" stroke="#d23a3a"/><path d="M58 64 L96 18" stroke-width="6"/><path d="M96 18 L104 8 L108 12 L100 22 Z" fill="#ffe45c"/><path d="M54 70 C52 76 48 80 42 82 C46 76 50 70 58 64 Z" fill="#ffd6de"/></svg>
+          <span class="who">artista ou escritor</span>
+          <span class="what">IA Generativa</span>
+        </div>
+      </div>
+      <p class="narrow">Se a gente fizer uma comparação direta entre as duas tecnologias para ficar fácil de gravar, pense na IA Tradicional como um <mark>detetive ou um juiz</mark>, porque ela apenas observa os fatos, analisa as provas que já existem e dá um veredito certeiro. Já a IA Generativa funciona como um <mark class="pink">artista ou um escritor</mark>, que usa tudo o que já viu e leu na vida como inspiração para criar uma obra totalmente nova em uma folha em branco.</p>
+    </div>
+
+    <!-- Como funciona -->
+    <div class="reveal" style="margin-top:60px">
+      <h3>Tá, mas como a IA Generativa cria as coisas?</h3>
+      <p class="narrow">Você deve estar se perguntando como a IA Generativa consegue criar esses textos, imagens, códigos e outros conteúdos. Na prática, tudo funciona à base de <mark>probabilidade e reconhecimento de padrões</mark>. Para criar textos e códigos de programação, os modelos de linguagem funcionam como um corretor automático superavançado. Quando você faz uma pergunta ou pede um código, a IA calcula qual é a palavra ou linha de código mais provável de vir a seguir, montando frases completas que fazem sentido. Já para criar imagens, áudios e vídeos, ela aprende associando palavras a elementos visuais ou sonoros. Para gerar uma imagem, por exemplo, ela começa com uma tela cheia de chuviscos aleatórios e vai limpando e organizando os pixels passo a passo até formar o desenho exato que você pediu.</p>
+
+      <div class="demos">
+        <div class="demo" id="demoText">
+          <h4>texto: o “corretor automático”</h4>
+          <p class="hint">Exemplo ilustrativo: qual palavra tem mais chance de vir depois?</p>
+          <div class="prompt-line">Bom dia, tudo <span id="nextWord"></span><span class="caret"></span></div>
+          <div class="bar top"><span class="w">bem?</span><span class="track"><span class="fill" data-w="78"></span></span><span class="pct">78%</span></div>
+          <div class="bar"><span class="w">certo?</span><span class="track"><span class="fill" data-w="13"></span></span><span class="pct">13%</span></div>
+          <div class="bar"><span class="w">joia?</span><span class="track"><span class="fill" data-w="8"></span></span><span class="pct">8%</span></div>
+          <div class="bar"><span class="w">pizza?</span><span class="track"><span class="fill" data-w="1"></span></span><span class="pct">~0%</span></div>
+        </div>
+        <div class="demo">
+          <h4>imagem: dos chuviscos ao desenho</h4>
+          <p class="hint">Exemplo ilustrativo do “limpa o ruído passo a passo”.</p>
+          <div class="canvas-box">
+            <canvas id="noise" width="40" height="40" aria-label="Animação de ruído virando um rostinho sorridente"></canvas>
+            <div>
+              <div class="prompt-line" style="font-size:14px">prompt: <i>“um rostinho sorridente”</i></div>
+              <div class="step" id="stepLbl">passo 0/40</div>
+              <button class="btn" id="genBtn" type="button">gerar de novo</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ferramentas -->
+    <div class="reveal" style="margin-top:60px">
+      <h3>Ferramentas que você pode usar</h3>
+      <p class="narrow">Hoje em dia existem várias ferramentas disponíveis que você pode usar. Para textos, pesquisas e também para ajudar na programação encontrando erros em códigos, temos o ChatGPT, o Google Gemini, o Microsoft Copilot, o Claude e o GitHub Copilot. Para criar imagens e design, existem ferramentas como o Midjourney, o DALL-E 3, o Bing Image Creator e os recursos do Canva. E para áudio e vídeo, temos exemplos como o Suno que cria músicas, a ElevenLabs que gera vozes e o Runway ou o Kling que geram vídeos.</p>
+      <div class="tools">
+        <div><h4>textos e código</h4><ul><li>ChatGPT</li><li>Google Gemini</li><li>Microsoft Copilot</li><li>Claude</li><li>GitHub Copilot</li></ul></div>
+        <div><h4>imagens e design</h4><ul><li>Midjourney</li><li>DALL-E 3</li><li>Bing Image Creator</li><li>Canva</li></ul></div>
+        <div><h4>áudio e vídeo</h4><ul><li>Suno <small>(músicas)</small></li><li>ElevenLabs <small>(vozes)</small></li><li>Runway</li><li>Kling</li></ul></div>
+      </div>
+    </div>
+
+    <!-- Prós e contras -->
+    <div class="tchart reveal">
+      <svg class="lines" viewBox="0 0 1000 400" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <path d="M0 58 C200 54 400 62 600 56 S900 60 1000 57" stroke="#1e2a4a" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+        <path d="M500 10 C503 100 497 200 502 300 S499 380 500 400" stroke="#1e2a4a" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <div class="pro">
+        <h3>benefícios :)</h3>
+        <p>Saber usar tudo isso traz muitos benefícios para nós estudantes, como o <mark class="green">aumento de produtividade</mark> para fazer resumos e organizar ideias mais rápido, o <mark class="green">apoio nos estudos</mark> funcionando como um professor particular disponível a qualquer hora para tirar dúvidas de matérias difíceis e o <mark class="green">estímulo à criatividade</mark> para destravar projetos.</p>
+      </div>
+      <div class="con">
+        <h3>riscos :(</h3>
+        <p>Porém, é muito importante tomar cuidado com as limitações e riscos dessa tecnologia. Às vezes a IA sofre do que chamamos de <mark class="pink">alucinação</mark>, que é quando ela não sabe uma resposta e simplesmente inventa informações falsas como se fossem verdadeiras. Além disso, existem os riscos de <mark class="pink">desinformação</mark> com notícias e vídeos falsos (os chamados deepfakes), problemas com <mark class="pink">direitos autorais</mark> ou vazamento de <mark class="pink">privacidade</mark> se você digitar dados secretos nela, e o risco da <mark class="pink">dependência</mark>, porque se o aluno usar a IA para fazer tudo sem pensar, acaba não aprendendo a matéria de verdade.</p>
+      </div>
+    </div>
+
+    <!-- Princípios -->
+    <div class="reveal" style="margin-top:50px">
+      <h3>Uso ético e responsável</h3>
+      <p class="narrow">Por isso, para ter um uso ético e responsável da tecnologia aqui na ETEC e no trabalho, lembre sempre de quatro princípios básicos: <span style="font-family:var(--hand);font-size:24px;color:var(--pen)">(marca aí quando entender!)</span></p>
+      <ul class="checklist" id="checklist">
+        <li><label class="check"><input type="checkbox"><span class="box"><svg viewBox="0 0 44 44" fill="none"><path d="M8 24 L18 34 L40 4" stroke="#2f8f5b" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Primeiro, sempre confira e valide as informações em fontes confiáveis para ver se a IA não inventou nada.</span></label></li>
+        <li><label class="check"><input type="checkbox"><span class="box"><svg viewBox="0 0 44 44" fill="none"><path d="M8 24 L18 34 L40 4" stroke="#2f8f5b" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Segundo, use a ferramenta como um copiloto para ajudar a pesquisar e revisar, mas mantenha a autoria e o pensamento crítico com você.</span></label></li>
+        <li><label class="check"><input type="checkbox"><span class="box"><svg viewBox="0 0 44 44" fill="none"><path d="M8 24 L18 34 L40 4" stroke="#2f8f5b" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Terceiro, proteja seus dados pessoais e nunca digite senhas ou informações privadas nos chats.</span></label></li>
+        <li><label class="check"><input type="checkbox"><span class="box"><svg viewBox="0 0 44 44" fill="none"><path d="M8 24 L18 34 L40 4" stroke="#2f8f5b" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">E quarto, seja sempre transparente avisando quando e como utilizou a IA nos seus trabalhos escolares.</span></label></li>
+      </ul>
+      <div class="check-count" id="checkCount" aria-live="polite">0 de 4 entendidos</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONSELHOS ================= -->
+<section id="conselhos">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="part">parte 4 —</span><br>
+      <h2>Três conselhos valiosos<svg class="squig" viewBox="0 0 400 14" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M2 8 Q22 1 42 8 T82 8 T122 8 T162 8 T202 8 T242 8 T282 8 T322 8 T362 8 T398 8" stroke="#2f8f5b" stroke-width="3" stroke-linecap="round"/></svg></h2>
+      <p class="narrow">Bom, agora que já te passei toda a base sobre Inteligência Artificial, para te ajudar no restante da sua jornada no curso, separei três conselhos valiosos baseados no que eu vivi neste ano:</p>
+    </div>
+
+    <div class="cork reveal">
+      <div class="board">
+        <div class="pin-note y big pop" style="--r:-1.2deg" id="boneNote">
+          <div class="confetti" id="confetti"></div>
+          <h3>
+            <svg viewBox="0 0 40 40" fill="none" stroke="#1e2a4a" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M6 26 C6 12 34 12 34 26 Z" fill="#d23a3a"/><path d="M20 12 V26"/><path d="M4 27 C14 24 30 24 38 30 C28 32 12 31 4 27 Z" fill="#8f1d1d"/></svg>
+            A regra do boné
+          </h3>
+          <p>Fique sempre de olho no boné do professor andréBAS (sim, a sigla é para André Bonito, Alto e Sensual, mas deixa isso quieto por enquanto!). Funciona como um alerta. Se a aba estiver virada para a frente, o clima está tranquilo. Se estiver virada para trás, cuidado. Mas se estiver de lado… pode comemorar que SEXTOU!!!</p>
+
+          <div class="bone">
+            <svg viewBox="0 0 200 200" role="img" aria-label="Desenho do boné do professor">
+              <g class="st s-tras"><ellipse cx="100" cy="102" rx="70" ry="10" fill="#8f1d1d" stroke="#1e2a4a" stroke-width="3"/></g>
+              <circle cx="100" cy="125" r="55" fill="#ffe1c2" stroke="#1e2a4a" stroke-width="3"/>
+              <circle cx="44" cy="128" r="9" fill="#ffd2ad" stroke="#1e2a4a" stroke-width="3"/>
+              <circle cx="156" cy="128" r="9" fill="#ffd2ad" stroke="#1e2a4a" stroke-width="3"/>
+              <circle cx="66" cy="146" r="7" fill="#ffb3c4" opacity=".7"/><circle cx="134" cy="146" r="7" fill="#ffb3c4" opacity=".7"/>
+              <circle cx="80" cy="130" r="5" fill="#1e2a4a"/><circle cx="120" cy="130" r="5" fill="#1e2a4a"/>
+              <path class="st s-frente" d="M84 152 Q100 162 116 152" stroke="#1e2a4a" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <g class="st s-tras">
+                <path d="M86 158 Q100 151 114 158" stroke="#1e2a4a" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <path d="M70 117 L88 122 M130 117 L112 122" stroke="#1e2a4a" stroke-width="4" stroke-linecap="round"/>
+              </g>
+              <g class="st s-lado">
+                <path d="M78 148 Q100 178 122 148 Z" fill="#1e2a4a" stroke="#1e2a4a" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M88 160 Q100 168 112 160 Q100 156 88 160Z" fill="#ff8fa3"/>
+              </g>
+              <path d="M44 106 A56 56 0 0 1 156 106 Z" fill="#d23a3a" stroke="#1e2a4a" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M100 52 L100 106 M72 62 C80 80 82 94 82 106 M128 62 C120 80 118 94 118 106" stroke="#1e2a4a" stroke-width="2" opacity=".5"/>
+              <circle cx="100" cy="50" r="5" fill="#d23a3a" stroke="#1e2a4a" stroke-width="2.5"/>
+              <ellipse class="st s-frente" cx="100" cy="108" rx="66" ry="12" fill="#8f1d1d" stroke="#1e2a4a" stroke-width="3"/>
+              <path class="st s-tras" d="M84 106 A16 13 0 0 1 116 106 Z" fill="#ffe1c2" stroke="#1e2a4a" stroke-width="3"/>
+              <g class="st s-lado">
+                <path d="M146 98 Q186 94 197 110 Q172 118 146 111 Z" fill="#8f1d1d" stroke="#1e2a4a" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M24 40 l8 8 M32 40 l-8 8 M168 54 l6 6 M174 54 l-6 6 M18 170 l7 7 M25 170 l-7 7" stroke="#2a4bb0" stroke-width="3" stroke-linecap="round"/>
+              </g>
+            </svg>
+            <div>
+              <div class="btns" role="group" aria-label="Posição da aba do boné">
+                <button class="btn active" data-s="frente" type="button">pra frente</button>
+                <button class="btn" data-s="tras" type="button">pra trás</button>
+                <button class="btn" data-s="lado" type="button">de lado</button>
+              </div>
+              <div class="status ok" id="status" aria-live="polite">clima tranquilo</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pin-note pk pop" style="--r:1.6deg;--pc:#2a4bb0">
+          <h3>
+            <svg viewBox="0 0 40 40" fill="none" stroke="#1e2a4a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="13" r="5" fill="#fff"/><circle cx="27" cy="13" r="5" fill="#fff"/><path d="M4 32 C4 24 22 24 22 32 M18 32 C18 24 36 24 36 32"/></svg>
+            Atenção aos trabalhos da sala
+          </h3>
+          <p>Sempre que o professor passar um trabalho com um tema geral dividido em vários subtemas, converse muito bem com a turma. Vocês precisam dividir os subtemas entre a sala garantindo que nenhum se repita. <mark class="pink">Se houver repetição, a nota pode ser zerada!</mark></p>
+        </div>
+
+        <div class="pin-note gr pop" style="--r:-2deg;--pc:#2f8f5b">
+          <h3>
+            <svg viewBox="0 0 40 40" fill="none" stroke="#1e2a4a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="22" r="14" fill="#fff"/><path d="M20 14 V22 L26 26"/><path d="M8 8 L4 12 M32 8 L36 12"/></svg>
+            Atenção com os prazos
+          </h3>
+          <p>Seja extremamente cuidadoso com o prazo de entrega das atividades (estou falando sério mesmo!). Deixar atrasar pode fazer você perder muita menção boba.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL ================= -->
+<section id="final">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center">
+      <span class="part">parte 5 —</span><br>
+      <h2>Pra fechar<svg class="squig" viewBox="0 0 400 14" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M2 8 Q22 1 42 8 T82 8 T122 8 T162 8 T202 8 T242 8 T282 8 T322 8 T362 8 T398 8" stroke="#d23a3a" stroke-width="3" stroke-linecap="round"/></svg></h2>
+      <p class="narrow center" style="margin:0 auto">Para fechar, deixo aqui uma frase que eu gostaria muito de ter escutado na minha primeira semana de aula e que agora passo para você:</p>
+    </div>
+
+    <div class="big-note pop" style="--r:-2deg">
+      <q>Mesmo que você ache que está indo mal, continue tentando e conquiste aquilo que você deseja!!</q>
+      <svg class="heart" viewBox="0 0 50 46" fill="none" aria-hidden="true"><path d="M25 42 C10 32 3 24 4 14 C5 6 14 2 20 7 C23 9 24 12 25 14 C26 12 27 9 30 7 C36 2 45 6 46 14 C47 24 40 32 25 42 Z" fill="#ff8fa3" stroke="#1e2a4a" stroke-width="2.6" stroke-linejoin="round"/></svg>
+    </div>
+
+    <div class="sign reveal">
+      <p>Boa sorte no curso e aproveite o primeiro ano!<br>Um abraço,</p>
+      <span class="name">Guilherme.<svg viewBox="0 0 240 30" fill="none" aria-hidden="true"><path d="M4 18 C50 6 120 4 180 12 C200 15 216 20 236 8" stroke="#d23a3a" stroke-width="3" stroke-linecap="round"/></svg></span>
+    </div>
+
+    <aside class="fine reveal">
+      <svg class="clip" viewBox="0 0 30 74" fill="none" aria-hidden="true"><path d="M20 22 V58 C20 66 8 66 8 58 V12 C8 2 24 2 24 12 V52" stroke="#8a93a8" stroke-width="3" stroke-linecap="round"/></svg>
+      <h4>Declaração de uso de IA em trabalhos PTIC:</h4>
+      <p>Neste trabalho usei o Google Gemini (gemini 4 argon high) para pesquisar e organizar os tópicos sobre IA Tradicional e Generativa, reescrever a estrutura da minha carta a partir do meu rascunho inicial e fazer a revisão gramatical do texto final, e usei o Arena AI especificamente para elaborar uma página web como produto final, e conferi se as definições, exemplos de ferramentas, regras da disciplina e a exibição do texto na tela estavam corretos, validando a carta com as minhas próprias anotações e vivências nas aulas de PTIC e abrindo o site no navegador para checar se o texto não foi cortado, tudo isso no período de 27 de novembro de 2026.</p>
+    </aside>
+    <p class="end">— fim da carta —</p>
+  </div>
+</section>
+</main>
+
+<script>
+(function(){
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- revelar ao rolar ---------- */
+  const onShow = new Map();
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      if(!e.isIntersecting) return;
+      e.target.classList.add('show');
+      const fns = onShow.get(e.target); if(fns){ fns.forEach(f=>f()); onShow.delete(e.target); }
+      io.unobserve(e.target);
+    });
+  },{threshold:.12,rootMargin:'0px 0px -40px 0px'}) : null;
+  const addShow=(el,fn)=>{ if(!io){fn();return;} const a=onShow.get(el)||[]; a.push(fn); onShow.set(el,a); };
+  document.querySelectorAll('.reveal,.pop').forEach((el,i)=>{
+    if(el.classList.contains('pop')){
+      const sibs=[...el.parentElement.children].filter(c=>c.classList.contains('pop'));
+      el.style.transitionDelay = (sibs.indexOf(el)*0.12)+'s';
+    }
+    io ? io.observe(el) : el.classList.add('show');
+  });
+
+  /* ---------- demo de texto ---------- */
+  const demoText = document.getElementById('demoText');
+  const runBars = ()=>{
+    demoText.querySelectorAll('.fill').forEach((f,i)=>setTimeout(()=>f.style.width=f.dataset.w+'%',150+i*150));
+    setTimeout(()=>{
+      const w='bem?'; const el=document.getElementById('nextWord'); let i=0;
+      const t=setInterval(()=>{ el.textContent=w.slice(0,++i); if(i>=w.length) clearInterval(t); },120);
+    },1500);
+  };
+  const textWrap = demoText.closest('.reveal');
+  addShow(textWrap, runBars);
+
+  /* ---------- demo de imagem (ruído -> desenho) ---------- */
+  const cv=document.getElementById('noise'), ctx=cv.getContext('2d'), N=40;
+  const off=document.createElement('canvas'); off.width=off.height=N; const o=off.getContext('2d');
+  o.fillStyle='#d4e6ff'; o.fillRect(0,0,N,N);
+  o.fillStyle='#ffd23f'; o.beginPath(); o.arc(20,20,14,0,Math.PI*2); o.fill();
+  o.lineWidth=2; o.strokeStyle='#1e2a4a'; o.stroke();
+  o.fillStyle='#1e2a4a'; o.fillRect(14,13,3,5); o.fillRect(23,13,3,5);
+  o.beginPath(); o.arc(20,20,8,0.18*Math.PI,0.82*Math.PI); o.stroke();
+  o.fillStyle='#ff8fa3'; o.fillRect(10,21,4,2); o.fillRect(26,21,4,2);
+  const target=o.getImageData(0,0,N,N).data;
+  const img=ctx.createImageData(N,N); const STEPS=40; let timer=null;
+  const lbl=document.getElementById('stepLbl');
+  function frame(s){
+    const t=s/STEPS, a=t*t*(3-2*t);
+    for(let i=0;i<target.length;i+=4){
+      const r=Math.random()*255, g=Math.random()*255, b=Math.random()*255;
+      img.data[i]=target[i]*a+r*(1-a); img.data[i+1]=target[i+1]*a+g*(1-a); img.data[i+2]=target[i+2]*a+b*(1-a); img.data[i+3]=255;
+    }
+    ctx.putImageData(img,0,0); lbl.textContent='passo '+s+'/'+STEPS;
+  }
+  function gen(){
+    clearInterval(timer);
+    if(reduce){ frame(STEPS); return; }
+    let s=0; frame(0);
+    timer=setInterval(()=>{ s++; frame(s); if(s>=STEPS) clearInterval(timer); },75);
+  }
+  frame(0);
+  document.getElementById('genBtn').addEventListener('click',gen);
+  addShow(cv.closest('.reveal'), ()=>setTimeout(gen,600));
+
+  /* ---------- checklist ---------- */
+  const boxes=[...document.querySelectorAll('#checklist input')], cnt=document.getElementById('checkCount');
+  boxes.forEach(b=>b.addEventListener('change',()=>{
+    const n=boxes.filter(x=>x.checked).length;
+    cnt.textContent = n===4 ? 'pronto! agora é usar a IA do jeito certo ✓' : n+' de 4 entendidos';
+  }));
+
+  /* ---------- boné ---------- */
+  const msgs={frente:['clima tranquilo','ok'],tras:['cuidado!','warn'],lado:['SEXTOU!!!','party']};
+  const statusEl=document.getElementById('status'), conf=document.getElementById('confetti');
+  function burst(){
+    if(reduce) return;
+    const colors=['#d23a3a','#2a4bb0','#ffe45c','#2f8f5b','#ff8fa3'];
+    for(let i=0;i<36;i++){
+      const c=document.createElement('i');
+      c.style.left=Math.random()*100+'%';
+      c.style.background=colors[i%colors.length];
+      c.style.animationDelay=(Math.random()*.4)+'s';
+      c.style.borderRadius=Math.random()>.5?'50%':'2px';
+      conf.appendChild(c); setTimeout(()=>c.remove(),2000);
+    }
+  }
+  function setState(s){
+    document.querySelectorAll('.st').forEach(el=>el.style.opacity=el.classList.contains('s-'+s)?1:0);
+    document.querySelectorAll('.bone .btn').forEach(b=>b.classList.toggle('active',b.dataset.s===s));
+    statusEl.textContent=msgs[s][0]; statusEl.className='status '+msgs[s][1];
+    if(s==='lado') burst();
+  }
+  document.querySelectorAll('.bone .btn').forEach(b=>b.addEventListener('click',()=>setState(b.dataset.s)));
+  setState('frente');
+})();
+</script>
+</body>
+</html>
