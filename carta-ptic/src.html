@@ -333,6 +333,20 @@ section{padding:70px 0}
 .fine .clip{position:absolute;top:-30px;left:34px;width:30px;height:74px}
 .fine p{margin:0}
 .end{text-align:center!important;font-family:var(--hand);font-size:28px;color:var(--ink-soft);padding:10px 0 60px}
+.refs{
+  position:relative;max-width:760px;margin:56px auto 0;background:#fff;padding:26px 34px 22px;
+  font-size:14.5px;line-height:1.9;color:var(--ink-soft);transform:rotate(-.7deg);
+  box-shadow:0 2px 3px rgba(0,0,0,.05),0 20px 26px -20px rgba(30,42,74,.45);
+}
+.refs::before{
+  content:"";position:absolute;top:-11px;left:50%;width:104px;height:24px;transform:translateX(-50%) rotate(-2.5deg);
+  background:repeating-linear-gradient(-45deg,rgba(42,75,176,.22) 0 6px,rgba(42,75,176,.12) 6px 12px);
+}
+.refs h4{font-family:var(--display);font-size:16px;color:var(--ink);margin:0 0 10px}
+.refs ul{margin:0;padding-left:20px}
+.refs li{margin-bottom:6px;overflow-wrap:anywhere}
+.refs a{color:var(--pen);text-decoration:none;border-bottom:1.5px dashed var(--pen)}
+.refs a:hover{border-bottom-style:solid}
 
 /* reveal ao rolar */
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
@@ -774,6 +788,17 @@ section{padding:70px 0}
       <svg class="clip" viewBox="0 0 30 74" fill="none" aria-hidden="true"><path d="M20 22 V58 C20 66 8 66 8 58 V12 C8 2 24 2 24 12 V52" stroke="#8a93a8" stroke-width="3" stroke-linecap="round"/></svg>
       <h4>Declaração de uso de IA em trabalhos PTIC:</h4>
       <p>Neste trabalho usei o Google Gemini (gemini 4 argon high) para pesquisar e organizar os tópicos sobre IA Tradicional e Generativa, reescrever a estrutura da minha carta a partir do meu rascunho inicial e fazer a revisão gramatical do texto final, e usei o Arena AI (Agent Mode) especificamente para elaborar uma página web como produto final, e conferi se as definições, exemplos de ferramentas, regras da disciplina e a exibição do texto na tela estavam corretos, nos Temas 1 e 2 do tutorial, na carta e na página web, validando a carta com as minhas próprias anotações e vivências nas aulas de PTIC e abrindo o site no navegador para checar se o texto não foi cortado, tudo isso no período de 27 de novembro de 2026.</p>
+    </aside>
+
+    <aside class="refs reveal" aria-label="Refer&ecirc;ncias consultadas">
+      <h4>Refer&ecirc;ncias consultadas:</h4>
+      <ul>
+        <li><strong>IBM Brasil</strong> (o que &eacute; IA generativa e diferen&ccedil;as da tradicional): <a href="https://www.ibm.com/br-pt/topics/generative-ai" target="_blank" rel="noopener">www.ibm.com/br-pt/topics/generative-ai</a></li>
+        <li><strong>AWS Brasil</strong> (como a IA generativa cria textos, c&oacute;digos e imagens): <a href="https://aws.amazon.com/pt/what-is/generative-ai/" target="_blank" rel="noopener">aws.amazon.com/pt/what-is/generative-ai/</a></li>
+        <li><strong>Google Cloud Brasil</strong> (aplica&ccedil;&otilde;es, ferramentas e compara&ccedil;&otilde;es): <a href="https://cloud.google.com/use-cases/generative-ai?hl=pt-br" target="_blank" rel="noopener">cloud.google.com/use-cases/generative-ai</a></li>
+        <li><strong>Microsoft Azure</strong> (conceitos, benef&iacute;cios, alucina&ccedil;&otilde;es e riscos): <a href="https://azure.microsoft.com/pt-br/resources/cloud-computing-dictionary/what-is-generative-ai" target="_blank" rel="noopener">azure.microsoft.com/pt-br/resources/cloud-computing-dictionary/what-is-generative-ai</a></li>
+        <li><strong>UNESCO</strong> (guia de uso &eacute;tico e respons&aacute;vel da IA na educa&ccedil;&atilde;o): <a href="https://www.unesco.org/pt/articles/guia-para-ia-generativa-na-educacao-e-na-pesquisa" target="_blank" rel="noopener">unesco.org/pt/articles/guia-para-ia-generativa-na-educacao-e-na-pesquisa</a></li>
+      </ul>
     </aside>
     <p class="end">— fim da carta —</p>
   </div>
