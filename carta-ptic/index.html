@@ -260,6 +260,17 @@ section{padding:70px 0}
 .tchart svg.lines{position:absolute;inset:-6px 0 0 0;width:100%;height:calc(100% + 6px);pointer-events:none;overflow:visible}
 .tchart h3{font-family:var(--hand);font-size:36px;font-weight:700;margin:0 0 22px;line-height:1}
 .tchart .pro h3{color:var(--green)}.tchart .con h3{color:var(--red)}
+.duo{display:flex;justify-content:center;margin-top:10px}
+.duo-card{
+  position:relative;display:flex;gap:26px;align-items:center;max-width:600px;
+  background:var(--b);padding:22px 30px;border-radius:var(--wobble);
+  box-shadow:0 1px 1px rgba(0,0,0,.06),0 16px 18px -14px rgba(30,42,74,.45);
+}
+.duo-card>svg{width:200px;flex:none;height:auto}
+.duo .btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.duo .btn{font-size:14px;padding:5px 12px}
+.duo .fx{opacity:0;transition:opacity .3s}
+.duo .fx.on{opacity:1}
 
 .checklist{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
 .check{display:flex;gap:16px;align-items:flex-start;cursor:pointer;padding:12px 16px;border-radius:var(--wobble);transition:background .25s}
@@ -375,6 +386,7 @@ section{padding:70px 0}
   .tchart>div,.tchart>div+div{padding:0}
   .tchart>div+div{margin-top:30px}
   .tchart svg.lines{display:none}
+  .duo-card>svg{max-width:150px}
   .postmark{display:none}
   .stamp-wrap{width:120px}
 }
@@ -393,6 +405,8 @@ section{padding:70px 0}
   .sheet .hello{font-size:32px;line-height:32px;margin-bottom:32px}
   .bone{grid-template-columns:1fr}
   .bone svg{max-width:150px}
+  .duo-card{flex-direction:column;text-align:center}
+  .duo .btns{justify-content:center}
   .canvas-box{flex-direction:column;align-items:flex-start}
   .big-note{padding:48px 26px 40px}
   .cork{border-width:9px;padding:44px 14px 30px}
@@ -690,6 +704,51 @@ section{padding:70px 0}
       </div>
     </div>
 
+    <!-- Dupla face da IA (interativo) -->
+    <div class="duo reveal">
+      <div class="duo-card">
+        <div class="confetti" id="duoConfetti"></div>
+        <svg viewBox="0 0 200 130" role="img" aria-label="Rob&ocirc; com duas express&otilde;es: feliz quando a IA &eacute; usada para ajudar nos estudos e preocupado quando ela faz tudo pelo aluno">
+          <line x1="100" y1="30" x2="100" y2="14" stroke="#1e2a4a" stroke-width="3"/>
+          <circle class="fx fx-bom" cx="100" cy="12" r="5.5" fill="#2f8f5b" stroke="#1e2a4a" stroke-width="2.5"/>
+          <circle class="fx fx-ruim" cx="100" cy="12" r="5.5" fill="#d23a3a" stroke="#1e2a4a" stroke-width="2.5"/>
+          <rect x="55" y="30" width="90" height="86" rx="18" fill="#fff" stroke="#1e2a4a" stroke-width="3"/>
+          <rect x="65" y="44" width="70" height="58" rx="12" fill="#d4e6ff"/>
+          <circle cx="52" cy="72" r="6" fill="#ffd2ad" stroke="#1e2a4a" stroke-width="3"/>
+          <circle cx="148" cy="72" r="6" fill="#ffd2ad" stroke="#1e2a4a" stroke-width="3"/>
+          <g class="fx fx-bom">
+            <circle cx="83" cy="66" r="4.5" fill="#1e2a4a"/>
+            <circle cx="117" cy="66" r="4.5" fill="#1e2a4a"/>
+            <path d="M80 78 Q100 94 120 78" stroke="#1e2a4a" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <circle cx="74" cy="76" r="4.5" fill="#ffb3c4" opacity=".85"/>
+            <circle cx="126" cy="76" r="4.5" fill="#ffb3c4" opacity=".85"/>
+            <circle cx="152" cy="32" r="11" fill="#2f8f5b" stroke="#1e2a4a" stroke-width="2.5"/>
+            <path d="M147 32 L151 36 L158 28" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M34 38 v12 M28 44 h12" stroke="#2a4bb0" stroke-width="3" stroke-linecap="round"/>
+            <path d="M166 56 v10 M161 61 h10" stroke="#d23a3a" stroke-width="3" stroke-linecap="round"/>
+            <path d="M44 98 l6 -6 M50 98 l-6 -6" stroke="#2a4bb0" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <g class="fx fx-ruim">
+            <path d="M78 61 l11 11 M89 61 l-11 11" stroke="#1e2a4a" stroke-width="4" stroke-linecap="round"/>
+            <path d="M111 61 l11 11 M122 61 l-11 11" stroke="#1e2a4a" stroke-width="4" stroke-linecap="round"/>
+            <path d="M79 84 q6 -8 12 0 q6 8 12 0 q6 -8 12 0" stroke="#1e2a4a" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path d="M147 40 c4 6 9 9 9 14 a9 9 0 0 1 -18 0 c0 -5 5 -8 9 -14 Z" fill="#d4e6ff" stroke="#1e2a4a" stroke-width="2.5"/>
+            <path d="M18 100 l10 -17 l10 17 Z" fill="#ffd6de" stroke="#d23a3a" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M28 89 v5" stroke="#d23a3a" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="28" cy="97" r="1.4" fill="#d23a3a"/>
+            <path d="M170 92 l7 -7 M177 92 l-7 -7" stroke="#d23a3a" stroke-width="3" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <div>
+          <div class="btns" role="group" aria-label="Escolha como voc&ecirc; usaria a IA">
+            <button class="btn active" data-s="bom" type="button">uso pra estudar</button>
+            <button class="btn" data-s="ruim" type="button">uso pra copiar tudo</button>
+          </div>
+          <div class="status ok" id="duoStatus" aria-live="polite">lado bom: voc&ecirc; aprende e ainda vai mais r&aacute;pido!</div>
+        </div>
+      </div>
+    </div>
+
     <!-- Princípios -->
     <div class="reveal" style="margin-top:50px">
       <h3>Uso ético e responsável</h3>
@@ -917,6 +976,32 @@ section{padding:70px 0}
   }
   document.querySelectorAll('.bone .btn').forEach(b=>b.addEventListener('click',()=>setState(b.dataset.s)));
   setState('frente');
+
+  /* ---------- dupla face da IA ---------- */
+  const duoBtns=[...document.querySelectorAll('.duo .btn')];
+  const duoStatus=document.getElementById('duoStatus');
+  const duoConf=document.getElementById('duoConfetti');
+  const duoMsgs={bom:['lado bom: você aprende e ainda vai mais rápido!','ok'],ruim:['lado ruim: você não aprende nada de verdade!','warn']};
+  function duoBurst(){
+    if(reduce) return;
+    const colors=['#d23a3a','#2a4bb0','#ffe45c','#2f8f5b','#ff8fa3'];
+    for(let i=0;i<26;i++){
+      const c=document.createElement('i');
+      c.style.left=Math.random()*100+'%';
+      c.style.background=colors[i%colors.length];
+      c.style.animationDelay=(Math.random()*.4)+'s';
+      c.style.borderRadius=Math.random()>.5?'50%':'2px';
+      duoConf.appendChild(c); setTimeout(()=>c.remove(),2000);
+    }
+  }
+  function duoSet(s,silent){
+    document.querySelectorAll('.duo .fx').forEach(el=>el.classList.toggle('on',el.classList.contains('fx-'+s)));
+    duoBtns.forEach(b=>b.classList.toggle('active',b.dataset.s===s));
+    duoStatus.textContent=duoMsgs[s][0]; duoStatus.className='status '+duoMsgs[s][1];
+    if(s==='bom'&&!silent) duoBurst();
+  }
+  duoBtns.forEach(b=>b.addEventListener('click',()=>duoSet(b.dataset.s)));
+  duoSet('bom',true);
 })();
 </script>
 </body>
