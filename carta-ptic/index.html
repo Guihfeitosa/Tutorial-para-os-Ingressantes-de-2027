@@ -250,7 +250,7 @@ section{padding:70px 0}
 .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin:26px 0 8px}
 .tools h4{font-family:var(--hand);font-size:30px;line-height:1;margin:0 0 10px;color:var(--red)}
 .tools ul{list-style:none;padding:0;margin:0}
-.tools li{font-family:var(--display);font-weight:500;font-size:17px;padding:5px 0 5px 28px;position:relative;border-bottom:1.5px dashed #cfd6e4}
+.tools li{font-family:var(--display);font-weight:500;font-size:17px;padding:5px 0 5px 28px;position:relative;border-bottom:1.5px dashed rgba(30,42,74,.28)}
 .tools li::before{content:"";position:absolute;left:2px;top:12px;width:15px;height:15px;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.5l2.4 5.3 5.8.6-4.3 3.9 1.2 5.7L10 14.1 4.9 17l1.2-5.7L1.8 7.4l5.8-.6z' fill='%23ffe45c' stroke='%231e2a4a' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain}
 
@@ -260,6 +260,17 @@ section{padding:70px 0}
 .tchart svg.lines{position:absolute;inset:-6px 0 0 0;width:100%;height:calc(100% + 6px);pointer-events:none;overflow:visible}
 .tchart h3{font-family:var(--hand);font-size:36px;font-weight:700;margin:0 0 22px;line-height:1}
 .tchart .pro h3{color:var(--green)}.tchart .con h3{color:var(--red)}
+.duo{display:flex;justify-content:center;margin-top:10px}
+.duo-card{
+  position:relative;display:flex;gap:26px;align-items:center;max-width:600px;
+  background:var(--b);padding:22px 30px;border-radius:var(--wobble);
+  box-shadow:0 1px 1px rgba(0,0,0,.06),0 16px 18px -14px rgba(30,42,74,.45);
+}
+.duo-card>svg{width:200px;flex:none;height:auto}
+.duo .btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.duo .btn{font-size:14px;padding:5px 12px}
+.duo .fx{opacity:0;transition:opacity .3s}
+.duo .fx.on{opacity:1}
 
 .checklist{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
 .check{display:flex;gap:16px;align-items:flex-start;cursor:pointer;padding:12px 16px;border-radius:var(--wobble);transition:background .25s}
@@ -368,12 +379,14 @@ section{padding:70px 0}
   .row,.row.rev{grid-template-columns:1fr;gap:22px}
   .row.rev .art{order:0}
   .art{position:static;max-width:280px}
-  .demos,.tools,.board{grid-template-columns:1fr}
+  .demos,.board{grid-template-columns:1fr}
+  .tools{grid-template-columns:1fr 1fr;gap:22px}
   .pin-note.big{grid-row:auto}
   .tchart{grid-template-columns:1fr}
   .tchart>div,.tchart>div+div{padding:0}
   .tchart>div+div{margin-top:30px}
   .tchart svg.lines{display:none}
+  .duo-card>svg{max-width:150px}
   .postmark{display:none}
   .stamp-wrap{width:120px}
 }
@@ -383,6 +396,7 @@ section{padding:70px 0}
   body{font-size:16.5px}
   .notes{grid-template-columns:1fr}
   .notes.five{grid-template-columns:1fr}
+  .tools{grid-template-columns:1fr}
   .versus{grid-template-columns:1fr}
   .versus .vs{margin:auto}
   .stamp-wrap{width:96px;height:96px;margin:-30px -8px 0 10px}
@@ -391,6 +405,8 @@ section{padding:70px 0}
   .sheet .hello{font-size:32px;line-height:32px;margin-bottom:32px}
   .bone{grid-template-columns:1fr}
   .bone svg{max-width:150px}
+  .duo-card{flex-direction:column;text-align:center}
+  .duo .btns{justify-content:center}
   .canvas-box{flex-direction:column;align-items:flex-start}
   .big-note{padding:48px 26px 40px}
   .cork{border-width:9px;padding:44px 14px 30px}
@@ -430,7 +446,7 @@ section{padding:70px 0}
         <h4>Sumário</h4>
         <ol>
           <li><a href="#carta"><span class="t">A carta</span><span class="dots"></span>p.1</a></li>
-          <li><a href="#materia"><span class="t">Como é a matéria</span><span class="dots"></span>p.2</a></li>
+          <li><a href="#materia"><span class="t">Como a matéria funciona</span><span class="dots"></span>p.2</a></li>
           <li><a href="#ia"><span class="t">Tutorial de IA</span><span class="dots"></span>p.3</a></li>
           <li><a href="#conselhos"><span class="t">Conselhos</span><span class="dots"></span>p.4</a></li>
           <li><a href="#final"><span class="t">Pra fechar</span><span class="dots"></span>p.5</a></li>
@@ -470,7 +486,7 @@ section{padding:70px 0}
 
       <p class="hello">Olá, futuro(a) calouro(a)! Bom dia!</p>
       <p>Meu nome é Guilherme e, assim como você agora, eu também já fui um aluno recém-chegado no primeiro ano da ETEC Sebrae. Como já estou de saída para o segundo ano, resolvi deixar esta carta como um <mark>manual de instruções</mark> para você aprender tudo o que precisa e se dar muito bem na disciplina de PTIC!</p>
-      <p>Você provavelmente está achando tudo novo e talvez até estranho, mas é fundamental que você tente <mark>absorver o máximo de aprendizados possível</mark> quando entrar aqui. Às vezes você vai reclamar por ter bastantes trabalhos, mas a verdade é que aqui nessa escola há uma variedade enorme de professores capacitados e prontos para ensinar, uma infraestrutura sem igual (sabe essas catracas de reconhecimento facial? Quando eu entrei não tinha isso, eles continuam aprimorando a escola) e uma coisa de que você não vai se arrepender é <mark class="pink">fazer o máximo de amigos possível</mark>, tanto pela questão pedagógica (ter amigos para trabalhos) quanto pela questão de só ter amigos mesmo, apenas por ser divertido e pode ser uma das motivações de vir para a escola todos os dias.</p>
+      <p>Você provavelmente está achando tudo novo e talvez até estranho, mas é fundamental que você tente <mark>absorver o máximo de aprendizados possível</mark> quando entrar aqui. Às vezes você vai reclamar por ter bastantes trabalhos, mas a verdade é que aqui nessa escola há uma variedade enorme de professores capacitados e prontos para ensinar, uma infraestrutura sem igual (sabe essas catracas de reconhecimento facial? Quando eu entrei não tinha isso, eles continuam aprimorando a escola) e uma coisa de que você não vai se arrepender é <mark class="pink">fazer o máximo de amigos possível</mark>, tanto pela questão pedagógica (ter amigos para trabalhos) quanto pela questão de só ter amigos mesmo, apenas por ser divertido e por poder ser uma das motivações de vir para a escola todos os dias.</p>
     </article>
   </div>
 </section>
@@ -620,9 +636,21 @@ section{padding:70px 0}
       <h3>Ferramentas que você pode usar</h3>
       <p class="narrow">Hoje em dia existem várias ferramentas disponíveis que você pode usar. Para textos, pesquisas e também para ajudar na programação encontrando erros em códigos, temos o ChatGPT, o Google Gemini, o Microsoft Copilot, o Claude e o GitHub Copilot. Para criar imagens e design, existem ferramentas como o Midjourney, o gerador de imagens do ChatGPT (GPT Image), o Bing Image Creator e os recursos do Canva. E para áudio e vídeo, temos exemplos como o Suno que cria músicas, a ElevenLabs que gera vozes e o Runway ou o Kling que geram vídeos.</p>
       <div class="tools">
-        <div><h4>textos e código</h4><ul><li>ChatGPT</li><li>Google Gemini</li><li>Microsoft Copilot</li><li>Claude</li><li>GitHub Copilot</li></ul></div>
-        <div><h4>imagens e design</h4><ul><li>Midjourney</li><li>GPT Image <small>(ChatGPT)</small></li><li>Bing Image Creator</li><li>Canva</li></ul></div>
-        <div><h4>áudio e vídeo</h4><ul><li>Suno <small>(músicas)</small></li><li>ElevenLabs <small>(vozes)</small></li><li>Runway</li><li>Kling</li></ul></div>
+        <div class="note bl pop" style="--r:-1.6deg;--tr:3deg">
+          <svg class="ic" viewBox="0 0 60 60" fill="none" stroke="#1e2a4a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6 H36 L48 18 V54 H14 Z" fill="#fff"/><path d="M36 6 V18 H48"/><path d="M24 30 L19 36 L24 42" stroke="#2a4bb0"/><path d="M38 30 L43 36 L38 42" stroke="#2a4bb0"/><path d="M33 27 L29 45" stroke="#d23a3a"/></svg>
+          <h4>textos e c&oacute;digo</h4>
+          <ul><li>ChatGPT</li><li>Google Gemini</li><li>Microsoft Copilot</li><li>Claude</li><li>GitHub Copilot</li></ul>
+        </div>
+        <div class="note pk pop" style="--r:1.8deg;--tr:-4deg">
+          <svg class="ic" viewBox="0 0 60 60" fill="none" stroke="#1e2a4a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 8 C17 8 8 17 8 28 C8 39 17 46 27 46 H31 C34 46 35.5 43.5 34.5 41 C33.5 38.5 35.5 36 38.5 36 H44 C49 36 52 32 52 27 C52 16 43 8 30 8 Z" fill="#fff"/><circle cx="20" cy="21" r="3" fill="#d23a3a" stroke="none"/><circle cx="30" cy="16" r="3" fill="#2a4bb0" stroke="none"/><circle cx="40" cy="21" r="3" fill="#2f8f5b" stroke="none"/><circle cx="17" cy="31" r="3" fill="#ffe45c" stroke="none"/></svg>
+          <h4>imagens e design</h4>
+          <ul><li>Midjourney</li><li>GPT Image <small>(ChatGPT)</small></li><li>Bing Image Creator</li><li>Canva</li></ul>
+        </div>
+        <div class="note gr pop" style="--r:-1.2deg;--tr:2.5deg">
+          <svg class="ic" viewBox="0 0 60 60" fill="none" stroke="#1e2a4a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="26" width="32" height="22" rx="3" fill="#fff"/><path d="M5 33 H37"/><path d="M11 26 L17 33 M21 26 L27 33 M31 26 L37 33"/><circle cx="45" cy="45" r="5" fill="#2f8f5b"/><path d="M50 45 V15 M50 15 C54 16 56 19 55 23"/></svg>
+          <h4>&aacute;udio e v&iacute;deo</h4>
+          <ul><li>Suno <small>(m&uacute;sicas)</small></li><li>ElevenLabs <small>(vozes)</small></li><li>Runway</li><li>Kling</li></ul>
+        </div>
       </div>
     </div>
 
@@ -639,6 +667,51 @@ section{padding:70px 0}
       <div class="con">
         <h3>riscos :(</h3>
         <p>Porém, é muito importante tomar cuidado com as limitações e riscos dessa tecnologia. Às vezes a IA sofre do que chamamos de <mark class="pink">alucinação</mark>, que é quando ela não sabe uma resposta e simplesmente inventa informações falsas como se fossem verdadeiras. Além disso, existem os riscos de <mark class="pink">desinformação</mark> com notícias e vídeos falsos (os chamados deepfakes), problemas com <mark class="pink">direitos autorais</mark> ou vazamento de <mark class="pink">privacidade</mark> se você digitar dados secretos nela, e o risco da <mark class="pink">dependência</mark>, porque se o aluno usar a IA para fazer tudo sem pensar, acaba não aprendendo a matéria de verdade.</p>
+      </div>
+    </div>
+
+    <!-- Dupla face da IA (interativo) -->
+    <div class="duo reveal">
+      <div class="duo-card">
+        <div class="confetti" id="duoConfetti"></div>
+        <svg viewBox="0 0 200 130" role="img" aria-label="Rob&ocirc; com duas express&otilde;es: feliz quando a IA &eacute; usada para ajudar nos estudos e preocupado quando ela faz tudo pelo aluno">
+          <line x1="100" y1="30" x2="100" y2="14" stroke="#1e2a4a" stroke-width="3"/>
+          <circle class="fx fx-bom" cx="100" cy="12" r="5.5" fill="#2f8f5b" stroke="#1e2a4a" stroke-width="2.5"/>
+          <circle class="fx fx-ruim" cx="100" cy="12" r="5.5" fill="#d23a3a" stroke="#1e2a4a" stroke-width="2.5"/>
+          <rect x="55" y="30" width="90" height="86" rx="18" fill="#fff" stroke="#1e2a4a" stroke-width="3"/>
+          <rect x="65" y="44" width="70" height="58" rx="12" fill="#d4e6ff"/>
+          <circle cx="52" cy="72" r="6" fill="#ffd2ad" stroke="#1e2a4a" stroke-width="3"/>
+          <circle cx="148" cy="72" r="6" fill="#ffd2ad" stroke="#1e2a4a" stroke-width="3"/>
+          <g class="fx fx-bom">
+            <circle cx="83" cy="66" r="4.5" fill="#1e2a4a"/>
+            <circle cx="117" cy="66" r="4.5" fill="#1e2a4a"/>
+            <path d="M80 78 Q100 94 120 78" stroke="#1e2a4a" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <circle cx="74" cy="76" r="4.5" fill="#ffb3c4" opacity=".85"/>
+            <circle cx="126" cy="76" r="4.5" fill="#ffb3c4" opacity=".85"/>
+            <circle cx="152" cy="32" r="11" fill="#2f8f5b" stroke="#1e2a4a" stroke-width="2.5"/>
+            <path d="M147 32 L151 36 L158 28" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M34 38 v12 M28 44 h12" stroke="#2a4bb0" stroke-width="3" stroke-linecap="round"/>
+            <path d="M166 56 v10 M161 61 h10" stroke="#d23a3a" stroke-width="3" stroke-linecap="round"/>
+            <path d="M44 98 l6 -6 M50 98 l-6 -6" stroke="#2a4bb0" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <g class="fx fx-ruim">
+            <path d="M78 61 l11 11 M89 61 l-11 11" stroke="#1e2a4a" stroke-width="4" stroke-linecap="round"/>
+            <path d="M111 61 l11 11 M122 61 l-11 11" stroke="#1e2a4a" stroke-width="4" stroke-linecap="round"/>
+            <path d="M79 84 q6 -8 12 0 q6 8 12 0 q6 -8 12 0" stroke="#1e2a4a" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path d="M147 40 c4 6 9 9 9 14 a9 9 0 0 1 -18 0 c0 -5 5 -8 9 -14 Z" fill="#d4e6ff" stroke="#1e2a4a" stroke-width="2.5"/>
+            <path d="M18 100 l10 -17 l10 17 Z" fill="#ffd6de" stroke="#d23a3a" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M28 89 v5" stroke="#d23a3a" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="28" cy="97" r="1.4" fill="#d23a3a"/>
+            <path d="M170 92 l7 -7 M177 92 l-7 -7" stroke="#d23a3a" stroke-width="3" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <div>
+          <div class="btns" role="group" aria-label="Escolha como voc&ecirc; usaria a IA">
+            <button class="btn active" data-s="bom" type="button">uso pra estudar</button>
+            <button class="btn" data-s="ruim" type="button">uso pra copiar tudo</button>
+          </div>
+          <div class="status ok" id="duoStatus" aria-live="polite">lado bom: voc&ecirc; aprende e ainda vai mais r&aacute;pido!</div>
+        </div>
       </div>
     </div>
 
@@ -702,48 +775,62 @@ section{padding:70px 0}
 
     <div class="cork reveal">
       <div class="board">
-        <div class="pin-note y big pop" style="--r:-1.2deg" id="boneNote">
+        <div class="pin-note y big pop" style="--r:-1.2deg" id="phoneNote">
           <div class="confetti" id="confetti"></div>
           <h3>
-            <svg viewBox="0 0 40 40" fill="none" stroke="#1e2a4a" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M6 26 C6 12 34 12 34 26 Z" fill="#d23a3a"/><path d="M20 12 V26"/><path d="M4 27 C14 24 30 24 38 30 C28 32 12 31 4 27 Z" fill="#8f1d1d"/></svg>
-            A regra do boné
+            <svg viewBox="0 0 40 40" fill="none" stroke="#1e2a4a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="12" y="6" width="16" height="28" rx="3"/><path d="M18 9 h4"/><path d="M16 14 h8 M16 18 h6" stroke-width="2"/><path d="M18 30 h4"/></svg>
+            Uso consciente do celular
           </h3>
-          <p>Fique sempre de olho no boné do professor andréBAS (sim, a sigla é para André Bonito, Alto e Sensual, mas deixa isso quieto por enquanto!). Funciona como um alerta. Se a aba estiver virada para a frente, o clima está tranquilo. Se estiver virada para trás, cuidado. Mas se estiver de lado… pode comemorar que SEXTOU!!!</p>
+          <p>Só utilize o celular durante a aula caso o professor peça de forma pedagógica para realizar alguma atividade. Isso agora é <mark class="pink">lei</mark> e pode ocasionar uma <mark class="pink">suspensão</mark>, e lembre-se: a ETEC Sebrae, além de uma escola, faz parte de uma empresa, então as regras são mais rigorosas ainda!</p>
 
           <div class="bone">
-            <svg viewBox="0 0 200 200" role="img" aria-label="Desenho do boné do professor">
-              <g class="st s-tras"><ellipse cx="100" cy="102" rx="70" ry="10" fill="#8f1d1d" stroke="#1e2a4a" stroke-width="3"/></g>
-              <circle cx="100" cy="125" r="55" fill="#ffe1c2" stroke="#1e2a4a" stroke-width="3"/>
-              <circle cx="44" cy="128" r="9" fill="#ffd2ad" stroke="#1e2a4a" stroke-width="3"/>
-              <circle cx="156" cy="128" r="9" fill="#ffd2ad" stroke="#1e2a4a" stroke-width="3"/>
-              <circle cx="66" cy="146" r="7" fill="#ffb3c4" opacity=".7"/><circle cx="134" cy="146" r="7" fill="#ffb3c4" opacity=".7"/>
-              <circle cx="80" cy="130" r="5" fill="#1e2a4a"/><circle cx="120" cy="130" r="5" fill="#1e2a4a"/>
-              <path class="st s-frente" d="M84 152 Q100 162 116 152" stroke="#1e2a4a" stroke-width="4" fill="none" stroke-linecap="round"/>
-              <g class="st s-tras">
-                <path d="M86 158 Q100 151 114 158" stroke="#1e2a4a" stroke-width="4" fill="none" stroke-linecap="round"/>
-                <path d="M70 117 L88 122 M130 117 L112 122" stroke="#1e2a4a" stroke-width="4" stroke-linecap="round"/>
+            <svg viewBox="0 0 200 200" role="img" aria-label="Desenho de um celular: com cap de formatura e selo de liberado quando o professor pede para usar em atividade, e com alerta de suspens&atilde;o quando usado por conta pr&oacute;pria">
+              <ellipse cx="100" cy="172" rx="38" ry="5" fill="rgba(30,42,74,.10)"/>
+              <g transform="rotate(-3 100 100)">
+                <rect x="68" y="30" width="64" height="132" rx="14" fill="#fff" stroke="#1e2a4a" stroke-width="3"/>
+                <rect x="76" y="48" width="48" height="96" rx="6" fill="#d4e6ff" stroke="#1e2a4a" stroke-width="1.5" stroke-opacity=".35"/>
+                <path d="M91 40 H109" stroke="#1e2a4a" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M91 156 H109" stroke="#1e2a4a" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M132 74 V88" stroke="#1e2a4a" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M68 72 V82" stroke="#1e2a4a" stroke-width="3" stroke-linecap="round"/>
+                <g class="st s-ok">
+                  <rect x="76" y="48" width="48" height="96" rx="6" fill="#2f8f5b" opacity=".16"/>
+                  <rect x="81" y="52" width="38" height="7" rx="3.5" fill="#fff" opacity=".85"/>
+                  <path d="M100 61 L123 69 L100 77 L77 69 Z" fill="#ffe45c" stroke="#1e2a4a" stroke-width="2.5" stroke-linejoin="round"/>
+                  <path d="M123 69 V84" stroke="#1e2a4a" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="123" cy="87" r="2.5" fill="#1e2a4a"/>
+                  <circle cx="91" cy="92" r="3.2" fill="#1e2a4a"/>
+                  <circle cx="109" cy="92" r="3.2" fill="#1e2a4a"/>
+                  <path d="M90 101 Q100 108 110 101" stroke="#1e2a4a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                  <circle cx="84" cy="99" r="4" fill="#ffb3c4" opacity=".9"/>
+                  <circle cx="116" cy="99" r="4" fill="#ffb3c4" opacity=".9"/>
+                </g>
+                <g class="st s-alert">
+                  <rect x="76" y="48" width="48" height="96" rx="6" fill="#d23a3a" opacity=".14"/>
+                  <path d="M89 84 L111 106 M111 84 L89 106" stroke="#d23a3a" stroke-width="5" stroke-linecap="round"/>
+                  <path d="M48 60 q-7 7 -2 15 M152 60 q7 7 2 15" stroke="#1e2a4a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                  <path d="M44 82 q-7 7 -2 15 M156 82 q7 7 2 15" stroke="#1e2a4a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                  <path d="M141 20 L155 44 H127 Z" fill="#ffd6de" stroke="#d23a3a" stroke-width="2.5" stroke-linejoin="round"/>
+                  <path d="M141 29 v7" stroke="#d23a3a" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="141" cy="40" r="1.6" fill="#d23a3a"/>
+                  <path d="M138 52 c4 6 8 9 8 13 a8 8 0 0 1 -16 0 c0 -4 4 -7 8 -13 Z" fill="#d4e6ff" stroke="#1e2a4a" stroke-width="2.5"/>
+                </g>
               </g>
-              <g class="st s-lado">
-                <path d="M78 148 Q100 178 122 148 Z" fill="#1e2a4a" stroke="#1e2a4a" stroke-width="2" stroke-linejoin="round"/>
-                <path d="M88 160 Q100 168 112 160 Q100 156 88 160Z" fill="#ff8fa3"/>
-              </g>
-              <path d="M44 106 A56 56 0 0 1 156 106 Z" fill="#d23a3a" stroke="#1e2a4a" stroke-width="3" stroke-linejoin="round"/>
-              <path d="M100 52 L100 106 M72 62 C80 80 82 94 82 106 M128 62 C120 80 118 94 118 106" stroke="#1e2a4a" stroke-width="2" opacity=".5"/>
-              <circle cx="100" cy="50" r="5" fill="#d23a3a" stroke="#1e2a4a" stroke-width="2.5"/>
-              <ellipse class="st s-frente" cx="100" cy="108" rx="66" ry="12" fill="#8f1d1d" stroke="#1e2a4a" stroke-width="3"/>
-              <path class="st s-tras" d="M84 106 A16 13 0 0 1 116 106 Z" fill="#ffe1c2" stroke="#1e2a4a" stroke-width="3"/>
-              <g class="st s-lado">
-                <path d="M146 98 Q186 94 197 110 Q172 118 146 111 Z" fill="#8f1d1d" stroke="#1e2a4a" stroke-width="3" stroke-linejoin="round"/>
-                <path d="M24 40 l8 8 M32 40 l-8 8 M168 54 l6 6 M174 54 l-6 6 M18 170 l7 7 M25 170 l-7 7" stroke="#2a4bb0" stroke-width="3" stroke-linecap="round"/>
+              <g class="st s-ok">
+                <g class="ok-blink"><circle cx="142" cy="40" r="13" fill="#2f8f5b" stroke="#1e2a4a" stroke-width="2.5"/><path d="M136 40 L140.5 44.5 L148 35.5" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+                <path d="M46 56 v14 M39 63 h14" stroke="#2a4bb0" stroke-width="3" stroke-linecap="round"/>
+                <path d="M154 106 v12 M148 112 h12" stroke="#2a4bb0" stroke-width="3" stroke-linecap="round"/>
+                <path d="M50 124 l7 -7 M57 124 l-7 -7" stroke="#d23a3a" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="60" cy="100" r="2.5" fill="#ffe45c" stroke="#1e2a4a" stroke-width="1.5"/>
+                <circle cx="146" cy="122" r="2.5" fill="#ff8fa3" stroke="#1e2a4a" stroke-width="1.5"/>
               </g>
             </svg>
             <div>
-              <div class="btns" role="group" aria-label="Posição da aba do boné">
-                <button class="btn active" data-s="frente" type="button">pra frente</button>
-                <button class="btn" data-s="tras" type="button">pra trás</button>
-                <button class="btn" data-s="lado" type="button">de lado</button>
+              <div class="btns" role="group" aria-label="Situação do uso do celular em aula">
+                <button class="btn active" data-s="ok" type="button">professor pediu</button>
+                <button class="btn" data-s="alert" type="button">sem permissão</button>
               </div>
-              <div class="status ok" id="status" aria-live="polite">clima tranquilo</div>
+              <div class="status ok" id="status" aria-live="polite">pode usar! é atividade pedagógica</div>
             </div>
           </div>
         </div>
@@ -880,8 +967,8 @@ section{padding:70px 0}
     cnt.textContent = n===4 ? 'pronto! agora é usar a IA do jeito certo ✓' : n+' de 4 entendidos';
   }));
 
-  /* ---------- boné ---------- */
-  const msgs={frente:['clima tranquilo','ok'],tras:['cuidado!','warn'],lado:['SEXTOU!!!','party']};
+  /* ---------- celular ---------- */
+  const msgs={ok:['pode usar! é atividade pedagógica','ok'],alert:['enrolando na aula? agora é lei — pode dar suspensão!','warn']};
   const statusEl=document.getElementById('status'), conf=document.getElementById('confetti');
   function burst(){
     if(reduce) return;
@@ -895,14 +982,40 @@ section{padding:70px 0}
       conf.appendChild(c); setTimeout(()=>c.remove(),2000);
     }
   }
-  function setState(s){
+  function setState(s,silent){
     document.querySelectorAll('.st').forEach(el=>el.style.opacity=el.classList.contains('s-'+s)?1:0);
     document.querySelectorAll('.bone .btn').forEach(b=>b.classList.toggle('active',b.dataset.s===s));
     statusEl.textContent=msgs[s][0]; statusEl.className='status '+msgs[s][1];
-    if(s==='lado') burst();
+    if(s==='ok'&&!silent) burst();
   }
   document.querySelectorAll('.bone .btn').forEach(b=>b.addEventListener('click',()=>setState(b.dataset.s)));
-  setState('frente');
+  setState('ok',true);
+
+  /* ---------- dupla face da IA ---------- */
+  const duoBtns=[...document.querySelectorAll('.duo .btn')];
+  const duoStatus=document.getElementById('duoStatus');
+  const duoConf=document.getElementById('duoConfetti');
+  const duoMsgs={bom:['lado bom: você aprende e ainda vai mais rápido!','ok'],ruim:['lado ruim: você não aprende nada de verdade!','warn']};
+  function duoBurst(){
+    if(reduce) return;
+    const colors=['#d23a3a','#2a4bb0','#ffe45c','#2f8f5b','#ff8fa3'];
+    for(let i=0;i<26;i++){
+      const c=document.createElement('i');
+      c.style.left=Math.random()*100+'%';
+      c.style.background=colors[i%colors.length];
+      c.style.animationDelay=(Math.random()*.4)+'s';
+      c.style.borderRadius=Math.random()>.5?'50%':'2px';
+      duoConf.appendChild(c); setTimeout(()=>c.remove(),2000);
+    }
+  }
+  function duoSet(s,silent){
+    document.querySelectorAll('.duo .fx').forEach(el=>el.classList.toggle('on',el.classList.contains('fx-'+s)));
+    duoBtns.forEach(b=>b.classList.toggle('active',b.dataset.s===s));
+    duoStatus.textContent=duoMsgs[s][0]; duoStatus.className='status '+duoMsgs[s][1];
+    if(s==='bom'&&!silent) duoBurst();
+  }
+  duoBtns.forEach(b=>b.addEventListener('click',()=>duoSet(b.dataset.s)));
+  duoSet('bom',true);
 })();
 </script>
 </body>
